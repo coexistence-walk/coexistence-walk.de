@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /index_2026_backup.html
+Sitemap: https://www.coexistence-walk.de/sitemap.xml

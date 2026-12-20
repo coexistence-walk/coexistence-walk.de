@@ -2,7 +2,7 @@ backend:
   name: github
   repo: coexistence-walk/coexistence-walk.de
   branch: main
-  base_url: https://coexistence-walk.de
+  base_url: https://www.coexistence-walk.de
 
 media_folder: "images/uploads"
 public_folder: "/images/uploads"
@@ -23,3 +23,111 @@ collections:
               - {label: "Veröffentlichungsdatum", name: "date", widget: "datetime"}
               - {label: "Vorschaubild (optional)", name: "thumbnail", widget: "image", required: false}
               - {label: "Inhalt", name: "body", widget: "markdown"}
+
+              - {label: "Kategorie (optional)", name: "category", widget: "string", required: false}
+              - {label: "Status", name: "status", widget: "select", options: ["published", "hidden"], default: "published", required: false}
+  - name: "programm"
+    label: "Programm – nur freigegebene Daten"
+    files:
+      - label: "Programm 2027"
+        name: "program"
+        file: "data/program.json"
+        fields:
+          - label: "Programmpunkte"
+            name: "items"
+            widget: "list"
+            fields:
+              - {label: "Jahr", name: "year", widget: "number", value_type: "int", default: 2027}
+              - {label: "Datum (YYYY-MM-DD)", name: "date", widget: "string"}
+              - {label: "Beginn", name: "start", widget: "string", required: false}
+              - {label: "Ende", name: "end", widget: "string", required: false}
+              - {label: "Titel", name: "title", widget: "string"}
+              - {label: "Beschreibung", name: "description", widget: "text"}
+              - {label: "Typ", name: "type", widget: "string"}
+              - {label: "Ort", name: "location", widget: "string", required: false}
+              - {label: "Referenten", name: "speakers", widget: "list", required: false}
+              - {label: "Bild", name: "image", widget: "image", required: false}
+              - {label: "Voraussetzungen", name: "requirements", widget: "text", required: false}
+              - {label: "Barrierefreiheit", name: "accessibility", widget: "string", required: false}
+              - {label: "Streckenlänge", name: "distance", widget: "string", required: false}
+              - {label: "Schwierigkeit", name: "difficulty", widget: "string", required: false}
+              - {label: "Anmeldepflicht", name: "registrationRequired", widget: "boolean", default: false}
+              - {label: "Maximale Teilnehmerzahl", name: "capacity", widget: "number", required: false}
+              - {label: "Status", name: "status", widget: "select", options: ["published", "hidden"], default: "hidden"}
+  - name: "kunst"
+    label: "Katalog – nur freigegebene Daten"
+    files:
+      - label: "Exponate 2027"
+        name: "gallery"
+        file: "data/gallery.json"
+        fields:
+          - label: "Exponate"
+            name: "items"
+            widget: "list"
+            fields:
+              - {label: "ID", name: "id", widget: "string"}
+              - {label: "Jahr", name: "year", widget: "number", value_type: "int", default: 2027}
+              - {label: "Künstler / Pseudonym", name: "artist", widget: "string"}
+              - {label: "Werktitel", name: "title", widget: "string"}
+              - {label: "Kunstform", name: "category", widget: "string"}
+              - {label: "Entstehungsjahr", name: "created", widget: "string", required: false}
+              - {label: "Beschreibung", name: "description", widget: "text", required: false}
+              - {label: "Persönlicher Begleittext", name: "personalText", widget: "text"}
+              - {label: "Bild (vorher EXIF bereinigen)", name: "image", widget: "image"}
+              - {label: "Alternativtext", name: "alt", widget: "string"}
+              - {label: "Bildnachweis", name: "credit", widget: "string"}
+              - {label: "Freigabe erteilt", name: "permission", widget: "boolean", default: false}
+              - {label: "Verkaufshinweis", name: "sale", widget: "string", required: false}
+              - {label: "Reihenfolge", name: "order", widget: "number", default: 0}
+              - {label: "Status", name: "status", widget: "select", options: ["published", "hidden"], default: "hidden"}
+  - name: "informationen"
+    label: "Wissen, Eifel und FAQ"
+    files:
+      - label: "Informationsseiten 2027"
+        name: "info"
+        file: "data/information-2027.json"
+        fields:
+          - {label: "Stand", name: "updated", widget: "string"}
+          -
+            label: "FAQ"
+            name: "faq"
+            widget: "list"
+            fields:
+              - {label: "Überschrift", name: "title", widget: "string"}
+              - {label: "Text", name: "text", widget: "text"}
+              - {label: "Link", name: "url", widget: "string", required: false}
+              - {label: "Linktext", name: "linkLabel", widget: "string", required: false}
+          - label: "Wissenswelt"
+            name: "wissen"
+            widget: "list"
+            fields:
+              - {label: "Überschrift", name: "title", widget: "string"}
+              - {label: "Text", name: "text", widget: "text"}
+              - {label: "Link", name: "url", widget: "string", required: false}
+              - {label: "Linktext", name: "linkLabel", widget: "string", required: false}
+          - label: "Eifel"
+            name: "eifel"
+            widget: "list"
+            fields:
+              - {label: "Überschrift", name: "title", widget: "string"}
+              - {label: "Text", name: "text", widget: "text"}
+              - {label: "Link", name: "url", widget: "string", required: false}
+              - {label: "Linktext", name: "linkLabel", widget: "string", required: false}
+  - name: "referenten"
+    label: "Referenten – nur freigegebene Daten"
+    files:
+      - label: "Mitwirkende 2027"
+        name: "speakers"
+        file: "data/referenten-2027.json"
+        fields:
+          - label: "Mitwirkende"
+            name: "items"
+            widget: "list"
+            fields:
+              - {label: "Jahr", name: "year", widget: "number", value_type: "int", default: 2027}
+              - {label: "Name", name: "name", widget: "string"}
+              - {label: "Fachgebiet", name: "field", widget: "string", required: false}
+              - {label: "Kurzbiografie", name: "bio", widget: "text", required: false}
+              - {label: "Thema", name: "topic", widget: "string", required: false}
+              - {label: "Freigegebenes Bild", name: "image", widget: "image", required: false}
+              - {label: "Status", name: "status", widget: "select", options: ["published", "hidden"], default: "hidden"}

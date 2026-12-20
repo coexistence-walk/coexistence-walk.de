@@ -1,0 +1,151 @@
+{
+  "mode": "embedded Chromium; image URLs converted to local data URIs",
+  "checks": [
+    {
+      "page": "index.html",
+      "width": 390,
+      "image": 0,
+      "result": "passed",
+      "image_size": {
+        "x": 20,
+        "y": 156.78125,
+        "width": 349.984375,
+        "height": 524.65625
+      }
+    },
+    {
+      "page": "index.html",
+      "width": 390,
+      "image": 1,
+      "result": "passed",
+      "image_size": {
+        "x": 20,
+        "y": 115.015625,
+        "width": 349.984375,
+        "height": 627.078125
+      }
+    },
+    {
+      "page": "index.html",
+      "width": 390,
+      "image": 2,
+      "result": "passed",
+      "image_size": {
+        "x": 20.015625,
+        "y": 349.578125,
+        "width": 349.96875,
+        "height": 157.953125
+      }
+    },
+    {
+      "page": "index.html",
+      "width": 1440,
+      "image": 0,
+      "result": "passed",
+      "image_size": {
+        "x": 465.171875,
+        "y": 74.546875,
+        "width": 509.65625,
+        "height": 764
+      }
+    },
+    {
+      "page": "index.html",
+      "width": 1440,
+      "image": 1,
+      "result": "passed",
+      "image_size": {
+        "x": 506.796875,
+        "y": 74.546875,
+        "width": 426.40625,
+        "height": 764
+      }
+    },
+    {
+      "page": "index.html",
+      "width": 1440,
+      "image": 2,
+      "result": "passed",
+      "image_size": {
+        "x": 43.203125,
+        "y": 151.09375,
+        "width": 1353.578125,
+        "height": 610.921875
+      }
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 390,
+      "image": 0,
+      "result": "passed",
+      "image_size": {
+        "x": 20,
+        "y": 105.5625,
+        "width": 349.984375,
+        "height": 627.078125
+      }
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 1440,
+      "image": 0,
+      "result": "passed",
+      "image_size": {
+        "x": 506.796875,
+        "y": 74.546875,
+        "width": 426.40625,
+        "height": 764
+      }
+    },
+    {
+      "page": "downloads.html",
+      "width": 390,
+      "image": 0,
+      "result": "passed",
+      "image_size": {
+        "x": 20,
+        "y": 166.21875,
+        "width": 349.984375,
+        "height": 524.65625
+      }
+    },
+    {
+      "page": "downloads.html",
+      "width": 390,
+      "image": 1,
+      "result": "passed",
+      "image_size": {
+        "x": 20,
+        "y": 115.015625,
+        "width": 349.984375,
+        "height": 627.078125
+      }
+    },
+    {
+      "page": "downloads.html",
+      "width": 1440,
+      "image": 0,
+      "result": "passed",
+      "image_size": {
+        "x": 465.171875,
+        "y": 74.546875,
+        "width": 509.65625,
+        "height": 764
+      }
+    },
+    {
+      "page": "downloads.html",
+      "width": 1440,
+      "image": 1,
+      "result": "passed",
+      "image_size": {
+        "x": 506.796875,
+        "y": 74.546875,
+        "width": 426.40625,
+        "height": 764
+      }
+    }
+  ],
+  "javascript_errors": [],
+  "unexpected_downloads": []
+}

@@ -1,0 +1,475 @@
+{
+  "mode": "Embedded Chromium with local resources, simulated localStorage; direct HTTP URL navigation blocked by administrator",
+  "static_pages": 27,
+  "rendered_pages": [
+    "index.html",
+    "kunstausstellung-2027.html",
+    "blog.html",
+    "datenschutz.html",
+    "programm-2027.html"
+  ],
+  "viewports": [
+    320,
+    360,
+    390,
+    430,
+    768,
+    1024,
+    1101,
+    1280,
+    1440,
+    1920,
+    2560
+  ],
+  "checks": [
+    {
+      "page": "index.html",
+      "width": 320,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "index.html",
+      "width": 360,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "index.html",
+      "width": 390,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "index.html",
+      "width": 430,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "index.html",
+      "width": 768,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "index.html",
+      "width": 1024,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "index.html",
+      "width": 1101,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "index.html",
+      "width": 1280,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "index.html",
+      "width": 1440,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "index.html",
+      "width": 1920,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "index.html",
+      "width": 2560,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 320,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 360,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 390,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 430,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 768,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 1024,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 1101,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 1280,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 1440,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 1920,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 2560,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "blog.html",
+      "width": 320,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "blog.html",
+      "width": 360,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "blog.html",
+      "width": 390,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "blog.html",
+      "width": 430,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "blog.html",
+      "width": 768,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "blog.html",
+      "width": 1024,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "blog.html",
+      "width": 1101,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "blog.html",
+      "width": 1280,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "blog.html",
+      "width": 1440,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "blog.html",
+      "width": 1920,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "blog.html",
+      "width": 2560,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "datenschutz.html",
+      "width": 320,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "datenschutz.html",
+      "width": 360,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "datenschutz.html",
+      "width": 390,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "datenschutz.html",
+      "width": 430,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "datenschutz.html",
+      "width": 768,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "datenschutz.html",
+      "width": 1024,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "datenschutz.html",
+      "width": 1101,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "datenschutz.html",
+      "width": 1280,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "datenschutz.html",
+      "width": 1440,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "datenschutz.html",
+      "width": 1920,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "datenschutz.html",
+      "width": 2560,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "programm-2027.html",
+      "width": 320,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "programm-2027.html",
+      "width": 360,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "programm-2027.html",
+      "width": 390,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "programm-2027.html",
+      "width": 430,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "programm-2027.html",
+      "width": 768,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "programm-2027.html",
+      "width": 1024,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "programm-2027.html",
+      "width": 1101,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "programm-2027.html",
+      "width": 1280,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "programm-2027.html",
+      "width": 1440,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "programm-2027.html",
+      "width": 1920,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    },
+    {
+      "page": "programm-2027.html",
+      "width": 2560,
+      "overflow": 0,
+      "footer": 0,
+      "header": 0,
+      "navOverlap": false
+    }
+  ],
+  "failures": [],
+  "errors": [],
+  "broken_header_footer_links": [],
+  "interactions": [
+    "First-visit cookie banner and mobile menu open/Escape passed",
+    "Transparent header, scroll colour and reading progress passed",
+    "Footer cookie settings, accept and withdrawal passed",
+    "Lightbox still opens and closes"
+  ]
+}

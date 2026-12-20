@@ -1,0 +1,158 @@
+{
+  "mode": "Embedded Chromium; direct navigation blocked by administrator",
+  "checks": [
+    {
+      "page": "index.html",
+      "width": 390,
+      "result": "passed"
+    },
+    {
+      "page": "index.html",
+      "width": 768,
+      "result": "passed"
+    },
+    {
+      "page": "index.html",
+      "width": 1440,
+      "result": "passed"
+    },
+    {
+      "page": "projekt.html",
+      "width": 390,
+      "result": "passed"
+    },
+    {
+      "page": "projekt.html",
+      "width": 768,
+      "result": "passed"
+    },
+    {
+      "page": "projekt.html",
+      "width": 1440,
+      "result": "passed"
+    },
+    {
+      "page": "programm-2027.html",
+      "width": 390,
+      "result": "passed"
+    },
+    {
+      "page": "programm-2027.html",
+      "width": 768,
+      "result": "passed"
+    },
+    {
+      "page": "programm-2027.html",
+      "width": 1440,
+      "result": "passed"
+    },
+    {
+      "page": "unterkunft-2027.html",
+      "width": 390,
+      "result": "passed"
+    },
+    {
+      "page": "unterkunft-2027.html",
+      "width": 768,
+      "result": "passed"
+    },
+    {
+      "page": "unterkunft-2027.html",
+      "width": 1440,
+      "result": "passed"
+    },
+    {
+      "page": "teilnahme-2027.html",
+      "width": 390,
+      "result": "passed"
+    },
+    {
+      "page": "teilnahme-2027.html",
+      "width": 768,
+      "result": "passed"
+    },
+    {
+      "page": "teilnahme-2027.html",
+      "width": 1440,
+      "result": "passed"
+    },
+    {
+      "page": "blog.html",
+      "width": 390,
+      "result": "passed"
+    },
+    {
+      "page": "blog.html",
+      "width": 768,
+      "result": "passed"
+    },
+    {
+      "page": "blog.html",
+      "width": 1440,
+      "result": "passed"
+    },
+    {
+      "page": "faq-2027.html",
+      "width": 390,
+      "result": "passed"
+    },
+    {
+      "page": "faq-2027.html",
+      "width": 768,
+      "result": "passed"
+    },
+    {
+      "page": "faq-2027.html",
+      "width": 1440,
+      "result": "passed"
+    },
+    {
+      "page": "wissen-2027.html",
+      "width": 390,
+      "result": "passed"
+    },
+    {
+      "page": "wissen-2027.html",
+      "width": 768,
+      "result": "passed"
+    },
+    {
+      "page": "wissen-2027.html",
+      "width": 1440,
+      "result": "passed"
+    },
+    {
+      "page": "eifel-2027.html",
+      "width": 390,
+      "result": "passed"
+    },
+    {
+      "page": "eifel-2027.html",
+      "width": 768,
+      "result": "passed"
+    },
+    {
+      "page": "eifel-2027.html",
+      "width": 1440,
+      "result": "passed"
+    },
+    {
+      "page": "referenten-2027.html",
+      "width": 390,
+      "result": "passed"
+    },
+    {
+      "page": "referenten-2027.html",
+      "width": 768,
+      "result": "passed"
+    },
+    {
+      "page": "referenten-2027.html",
+      "width": 1440,
+      "result": "passed"
+    }
+  ],
+  "errors": [],
+  "static_pages_checked": 29,
+  "blog_filter": "passed"
+}

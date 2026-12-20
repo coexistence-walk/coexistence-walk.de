@@ -1,0 +1,57 @@
+{
+  "year": 2027,
+  "name": "COEXISTENCE WALK",
+  "subtitle": "Gemeinsam Gehen für den Wolf",
+  "edition": "Wolfstage in der Eifel",
+  "start": "2027-06-11",
+  "end": "2027-06-18",
+  "timezone": "Europe/Berlin",
+  "region": "Nationalpark Eifel",
+  "city": "Schleiden-Gemünd",
+  "state": "Nordrhein-Westfalen",
+  "postalCode": "53937",
+  "programStatus": "published",
+  "registrationStatus": "pending",
+  "contact": "info@coexistence-walk.de",
+  "accommodation": {
+    "name": "Auszeit Eifel Gästehaus",
+    "address": "Auf der Batterie 9",
+    "city": "53937 Schleiden",
+    "website": "https://www.auszeiteifel-gaestehaus.de/"
+  },
+  "exhibition": {
+    "title": "Projektionsfläche Wolf",
+    "subtitle": "Künstlerische Perspektiven auf Mensch & Wildtier",
+    "lead": "Frank Sonnemann",
+    "phone": "0171 3074051",
+    "internationalPhone": "+491713074051",
+    "email": "sonnemich@me.com"
+  },
+  "partners": [
+    "Allianz Wolf Brandenburg",
+    "Gesellschaft zum Schutz der Wölfe e.V.",
+    "Coexistence – Der Wolfstalk",
+    "Der Wolfspodcast",
+    "BUND Landesverband Brandenburg",
+    "Naturschutzinitiative e.V.",
+    "Martina Zöllner – Unser Planet",
+    "Taskforce: Artenschutz",
+    "Freundeskreis freilebender Wölfe e.V."
+  ],
+  "donations": {
+    "status": "published",
+    "recipient": "Naturschutzinitiative e.V.",
+    "purpose": "Coexistence Walk",
+    "iban": "DE83 5739 1800 0011 5018 00"
+  },
+  "partnerLinks": {
+    "Allianz Wolf Brandenburg": "https://www.allianz-wolf-brandenburg.de/",
+    "Gesellschaft zum Schutz der Wölfe e.V.": "https://gzsdw.de/",
+    "Der Wolfspodcast": "https://der-wolfspodcast.podigee.io/",
+    "BUND Landesverband Brandenburg": "https://www.bund-brandenburg.de/",
+    "Naturschutzinitiative e.V.": "https://naturschutz-initiative.de/",
+    "Martina Zöllner – Unser Planet": "https://www.martinazoellner.com/",
+    "Taskforce: Artenschutz": "https://www.taskforce-artenschutz.de/",
+    "Freundeskreis freilebender Wölfe e.V.": "https://www.freundeskreiswoelfe.de/"
+  }
+}

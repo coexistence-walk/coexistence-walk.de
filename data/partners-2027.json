@@ -1,0 +1,76 @@
+{
+  "items": [
+    {
+      "name": "Allianz Wolf Brandenburg",
+      "url": "https://www.allianz-wolf-brandenburg.de/",
+      "image": "assets/2027/partners/allianz-wolf-brandenburg.webp",
+      "width": 94,
+      "height": 122,
+      "source": "Bereitgestellte Logozeile 2027, unveränderter Bildausschnitt"
+    },
+    {
+      "name": "Gesellschaft zum Schutz der Wölfe e.V.",
+      "url": "https://gzsdw.de/",
+      "image": "assets/2027/partners/gesellschaft-wolf.webp",
+      "width": 640,
+      "height": 625,
+      "source": "Originaldatei aus dem vorhandenen Projektarchiv: Gesellschaft zum Schutz der W#U00f6lfe e.V._Logo.jpeg"
+    },
+    {
+      "name": "Coexistence – Der Wolfstalk",
+      "url": "",
+      "image": "assets/2027/partners/coexistence-wolfstalk.webp",
+      "width": 129,
+      "height": 140,
+      "source": "Bereitgestellte Logozeile 2027, unveränderter Bildausschnitt"
+    },
+    {
+      "name": "Der Wolfspodcast",
+      "url": "https://der-wolfspodcast.podigee.io/",
+      "image": "assets/2027/partners/wolfspodcast.webp",
+      "width": 124,
+      "height": 130,
+      "source": "Bereitgestellte Logozeile 2027, unveränderter Bildausschnitt"
+    },
+    {
+      "name": "BUND Landesverband Brandenburg",
+      "url": "https://www.bund-brandenburg.de/",
+      "image": "assets/2027/partners/bund-brandenburg.webp",
+      "width": 97,
+      "height": 130,
+      "source": "Bereitgestellte Logozeile 2027, unveränderter Bildausschnitt"
+    },
+    {
+      "name": "Naturschutzinitiative e.V.",
+      "url": "https://naturschutz-initiative.de/",
+      "image": "assets/2027/partners/naturschutzinitiative.webp",
+      "width": 609,
+      "height": 640,
+      "source": "Originaldatei aus dem vorhandenen Projektarchiv: NI-Logo_weissraum_4k_rgb.png"
+    },
+    {
+      "name": "Martina Zöllner – Unser Planet",
+      "url": "https://www.martinazoellner.com/",
+      "image": "assets/2027/partners/martina-zoellner.webp",
+      "width": 163,
+      "height": 136,
+      "source": "Bereitgestellte Logozeile 2027, unveränderter Bildausschnitt"
+    },
+    {
+      "name": "Taskforce: Artenschutz",
+      "url": "https://www.taskforce-artenschutz.de/",
+      "image": "assets/2027/partners/taskforce-artenschutz.webp",
+      "width": 122,
+      "height": 135,
+      "source": "Bereitgestellte Logozeile 2027, unveränderter Bildausschnitt"
+    },
+    {
+      "name": "Freundeskreis freilebender Wölfe e.V.",
+      "url": "https://www.freundeskreiswoelfe.de/",
+      "image": "assets/2027/partners/freundeskreis-woelfe.webp",
+      "width": 262,
+      "height": 120,
+      "source": "Bereitgestellte Logozeile 2027, unveränderter Bildausschnitt"
+    }
+  ]
+}

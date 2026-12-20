@@ -1,84 +1,17 @@
-export async function onRequest(context) {
-  const { request, env } = context;
-  const url = new URL(request.url);
-
-  const corsHeaders = {
-    "Access-Control-Allow-Origin": "*",
-    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
-  };
-
-  if (request.method === "OPTIONS") {
-    return new Response(null, { headers: corsHeaders });
-  }
-
-  const code = url.searchParams.get("code");
-  if (!code) {
-    return new Response("Fehler: Kein Code von GitHub erhalten.", { status: 400, headers: corsHeaders });
-  }
-
-  try {
-    const response = await fetch("https://github.com/login/oauth/access_token", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Accept": "application/json",
-        "User-Agent": "Cloudflare-Pages-Function"
-      },
-      body: JSON.stringify({
-        client_id: env.GITHUB_CLIENT_ID,
-        client_secret: env.GITHUB_CLIENT_SECRET,
-        code: code
-      })
-    });
-
-    const data = await response.json();
-    const token = data.access_token;
-    const error = data.error;
-
-    if (!token) {
-      const html = `<!DOCTYPE html><html><body>
-        <h2>Login fehlgeschlagen</h2>
-        <p>GitHub Fehler: ${error || 'Kein Token erhalten'}</p>
-        <p>Details: ${JSON.stringify(data)}</p>
-      </body></html>`;
-      return new Response(html, { headers: { ...corsHeaders, "Content-Type": "text/html" } });
-    }
-
-    // Erfolg: Handshake mit dem CMS durchführen, dann Token senden
-    const html = `<!DOCTYPE html>
-<html>
-<body>
-  <p>Login erfolgreich, weiterleitung...</p>
-  <script>
-    (function() {
-      function receiveMessage(e) {
-        console.log("receiveMessage", e);
-        window.opener.postMessage(
-          'authorization:github:success:' + JSON.stringify({
-            token: ${JSON.stringify(token)},
-            provider: 'github'
-          }),
-          e.origin
-        );
-      }
-      window.addEventListener("message", receiveMessage, false);
-      // Handshake starten: CMS mitteilen dass die Autorisierung läuft
-      window.opener.postMessage("authorizing:github", "*");
-    })();
-  </script>
-</body>
-</html>`;
-
-    return new Response(html, {
-      headers: { ...corsHeaders, "Content-Type": "text/html" }
-    });
-
-  } catch (err) {
-    const html = `<!DOCTYPE html><html><body>
-      <h2>Serverfehler</h2>
-      <p>${err.message}</p>
-    </body></html>`;
-    return new Response(html, { status: 500, headers: { ...corsHeaders, "Content-Type": "text/html" } });
-  }
+const allowed = new Set(['https://www.coexistence-walk.de','https://coexistence-walk.de']);
+const headers = {'Cache-Control':'no-store','Referrer-Policy':'no-referrer','Set-Cookie':'__Host-cw_oauth=; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=0','X-Content-Type-Options':'nosniff'};
+const fail=(status)=>new Response('Anmeldung fehlgeschlagen. Bitte erneut versuchen.',{status,headers});
+export async function onRequestGet({request,env}){
+ const url=new URL(request.url), code=url.searchParams.get('code'),state=url.searchParams.get('state');
+ const cookie=(request.headers.get('Cookie')||'').match(/(?:^|;\s*)__Host-cw_oauth=([a-f0-9]{64})(?:;|$)/)?.[1];
+ if(!allowed.has(url.origin)||!code||!state||!cookie||state!==cookie)return fail(400);
+ if(!env.GITHUB_CLIENT_ID||!env.GITHUB_CLIENT_SECRET)return fail(503);
+ try{
+ const res=await fetch('https://github.com/login/oauth/access_token',{method:'POST',headers:{Accept:'application/json','Content-Type':'application/json','User-Agent':'Coexistence-Walk'},body:JSON.stringify({client_id:env.GITHUB_CLIENT_ID,client_secret:env.GITHUB_CLIENT_SECRET,code,redirect_uri:url.origin+'/callback'})});
+ const data=await res.json(); if(!res.ok||typeof data.access_token!=='string')return fail(401);
+ const token=JSON.stringify(data.access_token).replace(/</g,'\\u003c');
+ const nonce=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+ const origin=JSON.stringify(url.origin);
+ return new Response(`<!doctype html><html lang="de"><meta charset="utf-8"><title>Anmeldung</title><p>Anmeldung wird abgeschlossen.</p><script nonce="${nonce}">(()=>{const origin=${origin};const opener=window.opener;if(!opener)return;const receive=e=>{if(e.origin!==origin||e.source!==opener||e.data!=='authorizing:github')return;window.removeEventListener('message',receive);opener.postMessage('authorization:github:success:'+JSON.stringify({token:${token},provider:'github'}),origin);};window.addEventListener('message',receive);opener.postMessage('authorizing:github',origin);})();</script></html>`,{headers:{...headers,'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':`default-src 'none'; script-src 'nonce-${nonce}'; frame-ancestors 'none'; base-uri 'none'`}});
+ }catch{return fail(502);}
 }

@@ -1,0 +1,1802 @@
+{
+  "mode": "HTTP response checked separately; Chromium set_content with embedded local CSS/fonts/images, direct navigation blocked by managed browser policy; external resources blocked",
+  "pages": 28,
+  "viewports": [
+    320,
+    360,
+    390,
+    430,
+    768,
+    1024,
+    1280,
+    1440,
+    1920,
+    2560
+  ],
+  "checks": [
+    {
+      "page": "impressum.html",
+      "width": 320,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "impressum.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "impressum.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "impressum.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "impressum.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "impressum.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "impressum.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "impressum.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "impressum.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "impressum.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-88bf62bce675.html",
+      "width": 320,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-88bf62bce675.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-88bf62bce675.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-88bf62bce675.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-88bf62bce675.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-88bf62bce675.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-88bf62bce675.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-88bf62bce675.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-88bf62bce675.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-88bf62bce675.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "datenschutz.html",
+      "width": 320,
+      "overflow": 6,
+      "http": 200
+    },
+    {
+      "page": "datenschutz.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "datenschutz.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "datenschutz.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "datenschutz.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "datenschutz.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "datenschutz.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "datenschutz.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "datenschutz.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "datenschutz.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "programm-2027.html",
+      "width": 320,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "programm-2027.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "programm-2027.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "programm-2027.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "programm-2027.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "programm-2027.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "programm-2027.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "programm-2027.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "programm-2027.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "programm-2027.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-b6cc5040159a.html",
+      "width": 320,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-b6cc5040159a.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-b6cc5040159a.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-b6cc5040159a.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-b6cc5040159a.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-b6cc5040159a.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-b6cc5040159a.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-b6cc5040159a.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-b6cc5040159a.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-b6cc5040159a.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "teilnahme-2027.html",
+      "width": 320,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "teilnahme-2027.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "teilnahme-2027.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "teilnahme-2027.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "teilnahme-2027.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "teilnahme-2027.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "teilnahme-2027.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "teilnahme-2027.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "teilnahme-2027.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "teilnahme-2027.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "coexistence-walk-2026.html",
+      "width": 320,
+      "overflow": 39,
+      "http": 200
+    },
+    {
+      "page": "coexistence-walk-2026.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "coexistence-walk-2026.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "coexistence-walk-2026.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "coexistence-walk-2026.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "coexistence-walk-2026.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "coexistence-walk-2026.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "coexistence-walk-2026.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "coexistence-walk-2026.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "coexistence-walk-2026.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-c0f41829e3ab.html",
+      "width": 320,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-c0f41829e3ab.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-c0f41829e3ab.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-c0f41829e3ab.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-c0f41829e3ab.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-c0f41829e3ab.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-c0f41829e3ab.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-c0f41829e3ab.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-c0f41829e3ab.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-c0f41829e3ab.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "projekt.html",
+      "width": 320,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "projekt.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "projekt.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "projekt.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "projekt.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "projekt.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "projekt.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "projekt.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "projekt.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "projekt.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "index.html",
+      "width": 320,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "index.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "index.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "index.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "index.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "index.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "index.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "index.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "index.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "index.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog.html",
+      "width": 320,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "partner-2027.html",
+      "width": 320,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "partner-2027.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "partner-2027.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "partner-2027.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "partner-2027.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "partner-2027.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "partner-2027.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "partner-2027.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "partner-2027.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "partner-2027.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-f85e66513375.html",
+      "width": 320,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-f85e66513375.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-f85e66513375.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-f85e66513375.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-f85e66513375.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-f85e66513375.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-f85e66513375.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-f85e66513375.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-f85e66513375.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-f85e66513375.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-18690177a443.html",
+      "width": 320,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-18690177a443.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-18690177a443.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-18690177a443.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-18690177a443.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-18690177a443.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-18690177a443.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-18690177a443.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-18690177a443.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-18690177a443.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 320,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kontakt.html",
+      "width": 320,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kontakt.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kontakt.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kontakt.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kontakt.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kontakt.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kontakt.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kontakt.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kontakt.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kontakt.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-93e343ec9a5e.html",
+      "width": 320,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-93e343ec9a5e.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-93e343ec9a5e.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-93e343ec9a5e.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-93e343ec9a5e.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-93e343ec9a5e.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-93e343ec9a5e.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-93e343ec9a5e.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-93e343ec9a5e.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-93e343ec9a5e.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-1376f7f857b2.html",
+      "width": 320,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-1376f7f857b2.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-1376f7f857b2.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-1376f7f857b2.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-1376f7f857b2.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-1376f7f857b2.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-1376f7f857b2.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-1376f7f857b2.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-1376f7f857b2.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-1376f7f857b2.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-2a010e912c8c.html",
+      "width": 320,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-2a010e912c8c.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-2a010e912c8c.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-2a010e912c8c.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-2a010e912c8c.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-2a010e912c8c.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-2a010e912c8c.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-2a010e912c8c.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-2a010e912c8c.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-2a010e912c8c.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "downloads.html",
+      "width": 320,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "downloads.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "downloads.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "downloads.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "downloads.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "downloads.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "downloads.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "downloads.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "downloads.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "downloads.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kunstgalerie-2027.html",
+      "width": 320,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kunstgalerie-2027.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kunstgalerie-2027.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kunstgalerie-2027.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kunstgalerie-2027.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kunstgalerie-2027.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kunstgalerie-2027.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kunstgalerie-2027.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kunstgalerie-2027.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kunstgalerie-2027.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-910e7a9c97f0.html",
+      "width": 320,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-910e7a9c97f0.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-910e7a9c97f0.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-910e7a9c97f0.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-910e7a9c97f0.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-910e7a9c97f0.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-910e7a9c97f0.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-910e7a9c97f0.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-910e7a9c97f0.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-910e7a9c97f0.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-0f53d9c45fbd.html",
+      "width": 320,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-0f53d9c45fbd.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-0f53d9c45fbd.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-0f53d9c45fbd.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-0f53d9c45fbd.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-0f53d9c45fbd.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-0f53d9c45fbd.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-0f53d9c45fbd.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-0f53d9c45fbd.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-0f53d9c45fbd.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "unterkunft-2027.html",
+      "width": 320,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "unterkunft-2027.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "unterkunft-2027.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "unterkunft-2027.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "unterkunft-2027.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "unterkunft-2027.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "unterkunft-2027.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "unterkunft-2027.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "unterkunft-2027.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "unterkunft-2027.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "teilnahmebedingungen.html",
+      "width": 320,
+      "overflow": 12,
+      "http": 200
+    },
+    {
+      "page": "teilnahmebedingungen.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "teilnahmebedingungen.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "teilnahmebedingungen.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "teilnahmebedingungen.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "teilnahmebedingungen.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "teilnahmebedingungen.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "teilnahmebedingungen.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "teilnahmebedingungen.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "teilnahmebedingungen.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-47a7d695b7ff.html",
+      "width": 320,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-47a7d695b7ff.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-47a7d695b7ff.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-47a7d695b7ff.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-47a7d695b7ff.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-47a7d695b7ff.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-47a7d695b7ff.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-47a7d695b7ff.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-47a7d695b7ff.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-47a7d695b7ff.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "spenden.html",
+      "width": 320,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "spenden.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "spenden.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "spenden.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "spenden.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "spenden.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "spenden.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "spenden.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "spenden.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "spenden.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-6106c52eabb3.html",
+      "width": 320,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-6106c52eabb3.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-6106c52eabb3.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-6106c52eabb3.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-6106c52eabb3.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-6106c52eabb3.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-6106c52eabb3.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-6106c52eabb3.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-6106c52eabb3.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-6106c52eabb3.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    }
+  ],
+  "overflow": [
+    {
+      "page": "datenschutz.html",
+      "width": 320,
+      "overflow": 6,
+      "http": 200
+    },
+    {
+      "page": "coexistence-walk-2026.html",
+      "width": 320,
+      "overflow": 39,
+      "http": 200
+    },
+    {
+      "page": "teilnahmebedingungen.html",
+      "width": 320,
+      "overflow": 12,
+      "http": 200
+    }
+  ],
+  "broken_links": [
+    [
+      "impressum.html",
+      "#kontakt",
+      "missing anchor"
+    ],
+    [
+      "datenschutz.html",
+      "#kontakt",
+      "missing anchor"
+    ],
+    [
+      "blog-f85e66513375.html",
+      "index.html#kontakt",
+      "missing anchor"
+    ],
+    [
+      "blog-93e343ec9a5e.html",
+      "www.naturschutz-initiative.de",
+      "missing"
+    ]
+  ],
+  "errors": [
+    [
+      "impressum.html",
+      "Cannot read properties of null (reading 'addEventListener')"
+    ],
+    [
+      "impressum.html",
+      "Failed to read the 'localStorage' property from 'Window': Access is denied for this document."
+    ],
+    [
+      "datenschutz.html",
+      "Cannot read properties of null (reading 'addEventListener')"
+    ],
+    [
+      "datenschutz.html",
+      "Failed to read the 'localStorage' property from 'Window': Access is denied for this document."
+    ],
+    [
+      "coexistence-walk-2026.html",
+      "Failed to read the 'localStorage' property from 'Window': Access is denied for this document."
+    ],
+    [
+      "teilnahmebedingungen.html",
+      "Cannot read properties of null (reading 'addEventListener')"
+    ],
+    [
+      "teilnahmebedingungen.html",
+      "Identifier 'navbar' has already been declared"
+    ],
+    [
+      "teilnahmebedingungen.html",
+      "Failed to read the 'localStorage' property from 'Window': Access is denied for this document."
+    ]
+  ],
+  "external_blocked": [
+    "https://69ef43b5abe5326bdb42135d.imgix.net/ChatGPT%20Image%2027.%20Apr.%202026,%2013_17_59.png?w=900&auto=format&fit=crop&q=80",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/Dr._Aleksandra_Kraszkiewicz.png?auto=format&fit=fill&w=284",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/Gabriele%20Neumann.jpeg?auto=format&fit=fill&w=384",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/Gesellschaft_zum_Schutz_der_Woelfe_e_V_Logo.jpeg?auto=format&fit=fill&w=384",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/Joep%20van%20den%20Vlasakker.png?auto=format&fit=fill&w=384",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/Kevin%20Reutemann.png?auto=format&fit=fill&w=384",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/Martina%20Z%C3%B6llner.png?auto=format&fit=fill&w=384",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/Maximilian_Hempel.png?auto=format&fit=fill&w=384",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/Michael%20Eichhorn.png?auto=format&fit=fill&w=384",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/Peter%20Nawrath.png?auto=format&fit=fill&w=384",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/Ralf%20Peter%20Meurer_.png?auto=format&fit=fill&w=384",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/Sabine%20Beerbaum.png?auto=format&fit=fill&w=384",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/Sabine_Hundeschule.jpeg?auto=format&fit=fill&w=384",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/Sabine_Sebald.png?auto=format&fit=fill&w=384",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/img.png?w=600&auto=format&fit=crop&q=80",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/nebelwald.png?w=800&auto=format&fit=crop&q=80",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/turm.png?w=600&auto=format&fit=crop&q=80",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/wandern.png?w=600&auto=format&fit=crop&q=80",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/wolf.jpeg?w=600&auto=format&fit=crop&q=80",
+    "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap",
+    "https://i.imgur.com/p0XRn1t.jpg"
+  ],
+  "interaction_tests": [
+    "Archive form removal passed",
+    "Mobile navigation open/Escape/link target passed (navigation blocked by browser policy)",
+    "Blog search passed"
+  ]
+}

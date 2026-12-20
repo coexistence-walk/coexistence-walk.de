@@ -1,0 +1,79 @@
+{
+  "mode": "Chromium embedded local resources; direct navigation blocked by browser policy; localStorage mocked and preference transferred between fresh pages; no live deployment",
+  "checks": [
+    {
+      "page": "index.html",
+      "width": 320,
+      "cookie": true,
+      "overflow": 0,
+      "dialog_overflow": 0
+    },
+    {
+      "page": "index.html",
+      "width": 390,
+      "cookie": true,
+      "overflow": 0,
+      "dialog_overflow": 0
+    },
+    {
+      "page": "index.html",
+      "width": 768,
+      "cookie": true,
+      "overflow": 0,
+      "dialog_overflow": 0
+    },
+    {
+      "page": "index.html",
+      "width": 1440,
+      "cookie": true,
+      "overflow": 0,
+      "dialog_overflow": 0
+    },
+    {
+      "page": "index.html",
+      "width": 2560,
+      "cookie": true,
+      "overflow": 0,
+      "dialog_overflow": 0
+    },
+    {
+      "page": "index.html",
+      "width": 320,
+      "cookie": false,
+      "overflow": 0
+    },
+    {
+      "page": "index.html",
+      "width": 390,
+      "cookie": false,
+      "overflow": 0
+    },
+    {
+      "page": "index.html",
+      "width": 768,
+      "cookie": false,
+      "overflow": 0
+    },
+    {
+      "page": "index.html",
+      "width": 1440,
+      "cookie": false,
+      "overflow": 0
+    },
+    {
+      "page": "index.html",
+      "width": 2560,
+      "cookie": false,
+      "overflow": 0
+    }
+  ],
+  "errors": [],
+  "external_blocked": [],
+  "tests": [
+    "First visit banner, reject and persisted storage passed",
+    "Mobile navigation and reload passed",
+    "Transparent navigation switches to light on scroll",
+    "Footer reopening, accept, cross-page persistence, selective save and withdrawal passed"
+  ],
+  "overflow": []
+}

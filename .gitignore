@@ -4,3 +4,16 @@
 !.dev.vars.example
 .env*
 !.env.example
+
+_site/
+__pycache__/
+\n# Python und Build-Dateien\n.venv/\nvenv/\n__pycache__/\n*.pyc\n_site/\n.env\n.env.*\n!.env.example\n\n# Python und Build-Dateien\n.venv/\nvenv/\n__pycache__/\n*.pyc\n_site/\n.env\n.env.*\n!.env.example\n\n/.venv/\n/_site/\n\n
+# Lokale Entwicklungsumgebung
+/.venv/
+/venv/
+/_site/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example

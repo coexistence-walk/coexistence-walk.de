@@ -1,0 +1,107 @@
+{
+  "mode": "Embedded Chromium with local assets; clipboard mocked for success and failure",
+  "checks": [
+    {
+      "page": "spenden.html",
+      "width": 320,
+      "result": "passed"
+    },
+    {
+      "page": "spenden.html",
+      "width": 390,
+      "result": "passed"
+    },
+    {
+      "page": "spenden.html",
+      "width": 768,
+      "result": "passed"
+    },
+    {
+      "page": "spenden.html",
+      "width": 1440,
+      "result": "passed"
+    },
+    {
+      "page": "index.html",
+      "width": 320,
+      "result": "passed"
+    },
+    {
+      "page": "index.html",
+      "width": 390,
+      "result": "passed"
+    },
+    {
+      "page": "index.html",
+      "width": 768,
+      "result": "passed"
+    },
+    {
+      "page": "index.html",
+      "width": 1440,
+      "result": "passed"
+    },
+    {
+      "page": "teilnahme-2027.html",
+      "width": 320,
+      "result": "passed"
+    },
+    {
+      "page": "teilnahme-2027.html",
+      "width": 390,
+      "result": "passed"
+    },
+    {
+      "page": "teilnahme-2027.html",
+      "width": 768,
+      "result": "passed"
+    },
+    {
+      "page": "teilnahme-2027.html",
+      "width": 1440,
+      "result": "passed"
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 320,
+      "result": "passed"
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 390,
+      "result": "passed"
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 768,
+      "result": "passed"
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 1440,
+      "result": "passed"
+    },
+    {
+      "page": "partner-2027.html",
+      "width": 320,
+      "result": "passed"
+    },
+    {
+      "page": "partner-2027.html",
+      "width": 390,
+      "result": "passed"
+    },
+    {
+      "page": "partner-2027.html",
+      "width": 768,
+      "result": "passed"
+    },
+    {
+      "page": "partner-2027.html",
+      "width": 1440,
+      "result": "passed"
+    }
+  ],
+  "errors": [],
+  "unexpected_downloads": []
+}

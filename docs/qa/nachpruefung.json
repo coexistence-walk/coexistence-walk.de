@@ -1,0 +1,527 @@
+{
+  "mode": "HTTP response checked separately; Chromium set_content with embedded local CSS/fonts/images, direct navigation blocked by managed browser policy; external resources blocked",
+  "pages": 8,
+  "viewports": [
+    320,
+    360,
+    390,
+    430,
+    768,
+    1024,
+    1280,
+    1440,
+    1920,
+    2560
+  ],
+  "checks": [
+    {
+      "page": "coexistence-walk-2026.html",
+      "width": 320,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "coexistence-walk-2026.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "coexistence-walk-2026.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "coexistence-walk-2026.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "coexistence-walk-2026.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "coexistence-walk-2026.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "coexistence-walk-2026.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "coexistence-walk-2026.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "coexistence-walk-2026.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "coexistence-walk-2026.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "impressum.html",
+      "width": 320,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "impressum.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "impressum.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "impressum.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "impressum.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "impressum.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "impressum.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "impressum.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "impressum.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "impressum.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "datenschutz.html",
+      "width": 320,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "datenschutz.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "datenschutz.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "datenschutz.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "datenschutz.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "datenschutz.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "datenschutz.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "datenschutz.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "datenschutz.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "datenschutz.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "teilnahmebedingungen.html",
+      "width": 320,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "teilnahmebedingungen.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "teilnahmebedingungen.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "teilnahmebedingungen.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "teilnahmebedingungen.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "teilnahmebedingungen.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "teilnahmebedingungen.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "teilnahmebedingungen.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "teilnahmebedingungen.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "teilnahmebedingungen.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 320,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "kunstausstellung-2027.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "index.html",
+      "width": 320,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "index.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "index.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "index.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "index.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "index.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "index.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "index.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "index.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "index.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-f85e66513375.html",
+      "width": 320,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-f85e66513375.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-f85e66513375.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-f85e66513375.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-f85e66513375.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-f85e66513375.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-f85e66513375.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-f85e66513375.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-f85e66513375.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-f85e66513375.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-93e343ec9a5e.html",
+      "width": 320,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-93e343ec9a5e.html",
+      "width": 360,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-93e343ec9a5e.html",
+      "width": 390,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-93e343ec9a5e.html",
+      "width": 430,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-93e343ec9a5e.html",
+      "width": 768,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-93e343ec9a5e.html",
+      "width": 1024,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-93e343ec9a5e.html",
+      "width": 1280,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-93e343ec9a5e.html",
+      "width": 1440,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-93e343ec9a5e.html",
+      "width": 1920,
+      "overflow": 0,
+      "http": 200
+    },
+    {
+      "page": "blog-93e343ec9a5e.html",
+      "width": 2560,
+      "overflow": 0,
+      "http": 200
+    }
+  ],
+  "overflow": [],
+  "broken_links": [],
+  "errors": [],
+  "external_blocked": [
+    "https://69ef43b5abe5326bdb42135d.imgix.net/ChatGPT%20Image%2027.%20Apr.%202026,%2013_17_59.png?w=900&auto=format&fit=crop&q=80",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/Dr._Aleksandra_Kraszkiewicz.png?auto=format&fit=fill&w=284",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/Gabriele%20Neumann.jpeg?auto=format&fit=fill&w=384",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/Gesellschaft_zum_Schutz_der_Woelfe_e_V_Logo.jpeg?auto=format&fit=fill&w=384",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/Joep%20van%20den%20Vlasakker.png?auto=format&fit=fill&w=384",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/Kevin%20Reutemann.png?auto=format&fit=fill&w=384",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/Martina%20Z%C3%B6llner.png?auto=format&fit=fill&w=384",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/Maximilian_Hempel.png?auto=format&fit=fill&w=384",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/Michael%20Eichhorn.png?auto=format&fit=fill&w=384",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/Peter%20Nawrath.png?auto=format&fit=fill&w=384",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/Ralf%20Peter%20Meurer_.png?auto=format&fit=fill&w=384",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/Sabine%20Beerbaum.png?auto=format&fit=fill&w=384",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/Sabine_Hundeschule.jpeg?auto=format&fit=fill&w=384",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/Sabine_Sebald.png?auto=format&fit=fill&w=384",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/img.png?w=600&auto=format&fit=crop&q=80",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/nebelwald.png?w=800&auto=format&fit=crop&q=80",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/turm.png?w=600&auto=format&fit=crop&q=80",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/wandern.png?w=600&auto=format&fit=crop&q=80",
+    "https://69ef43b5abe5326bdb42135d.imgix.net/wolf.jpeg?w=600&auto=format&fit=crop&q=80",
+    "https://i.imgur.com/p0XRn1t.jpg"
+  ],
+  "interaction_tests": [
+    "Archive form removal passed",
+    "Mobile navigation open/Escape/link target passed (navigation blocked by browser policy)"
+  ]
+}

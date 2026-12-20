@@ -1,0 +1,139 @@
+{
+  "mode": "Embedded Chromium with local assets",
+  "static_footer_pages": [
+    "blog-1376f7f857b2.html",
+    "blog-c0f41829e3ab.html",
+    "spenden.html",
+    "blog-6106c52eabb3.html",
+    "unterkunft-2027.html",
+    "blog-93e343ec9a5e.html",
+    "impressum.html",
+    "blog-47a7d695b7ff.html",
+    "blog-f85e66513375.html",
+    "blog-18690177a443.html",
+    "blog.html",
+    "teilnahme-2027.html",
+    "blog-88bf62bce675.html",
+    "blog-0f53d9c45fbd.html",
+    "blog-910e7a9c97f0.html",
+    "kunstgalerie-2027.html",
+    "kontakt.html",
+    "blog-2a010e912c8c.html",
+    "blog-b6cc5040159a.html",
+    "teilnahmebedingungen.html",
+    "kunstausstellung-2027.html",
+    "index.html",
+    "datenschutz.html",
+    "partner-2027.html",
+    "projekt.html",
+    "programm-2027.html"
+  ],
+  "checks": [
+    {
+      "page": "index.html",
+      "width": 320,
+      "result": "passed"
+    },
+    {
+      "page": "index.html",
+      "width": 390,
+      "result": "passed"
+    },
+    {
+      "page": "index.html",
+      "width": 768,
+      "result": "passed"
+    },
+    {
+      "page": "index.html",
+      "width": 1024,
+      "result": "passed"
+    },
+    {
+      "page": "index.html",
+      "width": 1398,
+      "result": "passed"
+    },
+    {
+      "page": "index.html",
+      "width": 1440,
+      "result": "passed"
+    },
+    {
+      "page": "index.html",
+      "width": 1920,
+      "result": "passed"
+    },
+    {
+      "page": "partner-2027.html",
+      "width": 320,
+      "result": "passed"
+    },
+    {
+      "page": "partner-2027.html",
+      "width": 390,
+      "result": "passed"
+    },
+    {
+      "page": "partner-2027.html",
+      "width": 768,
+      "result": "passed"
+    },
+    {
+      "page": "partner-2027.html",
+      "width": 1024,
+      "result": "passed"
+    },
+    {
+      "page": "partner-2027.html",
+      "width": 1398,
+      "result": "passed"
+    },
+    {
+      "page": "partner-2027.html",
+      "width": 1440,
+      "result": "passed"
+    },
+    {
+      "page": "partner-2027.html",
+      "width": 1920,
+      "result": "passed"
+    },
+    {
+      "page": "spenden.html",
+      "width": 320,
+      "result": "passed"
+    },
+    {
+      "page": "spenden.html",
+      "width": 390,
+      "result": "passed"
+    },
+    {
+      "page": "spenden.html",
+      "width": 768,
+      "result": "passed"
+    },
+    {
+      "page": "spenden.html",
+      "width": 1024,
+      "result": "passed"
+    },
+    {
+      "page": "spenden.html",
+      "width": 1398,
+      "result": "passed"
+    },
+    {
+      "page": "spenden.html",
+      "width": 1440,
+      "result": "passed"
+    },
+    {
+      "page": "spenden.html",
+      "width": 1920,
+      "result": "passed"
+    }
+  ],
+  "errors": []
+}

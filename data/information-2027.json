@@ -1,0 +1,29 @@
+{
+  "updated": "15.12.2026",
+  "faq": [
+    {"title":"Wann und wo finden die Wolfstage statt?","text":"Vom 11. bis 18. Juni 2027 im Nationalpark Eifel und Umgebung, in der Region Schleiden-Gemünd. Konkrete Treffpunkte folgen mit dem Programm.","url":"programm-2027.html"},
+    {"title":"Kann ich mich bereits anmelden?","text":"Nein. Anmeldung und Übernachtungsbuchung sind noch in Vorbereitung. Verbindliche Informationen werden auf der Teilnahme-Seite veröffentlicht.","url":"teilnahme-2027.html"},
+    {"title":"Kann ich einzelne Tage besuchen?","text":"Die Möglichkeiten der Einzel- oder Mehrtagesteilnahme werden mit dem Programm bekannt gegeben."},
+    {"title":"Was kostet die Teilnahme?","text":"Teilnahme-, Übernachtungs- und Verpflegungskosten sind noch nicht veröffentlicht."},
+    {"title":"Wo kann ich übernachten?","text":"Das Auszeit Eifel Gästehaus ist als Gruppenunterkunft vorgesehen. Die konkrete Nutzung ist noch nicht bestätigt.","url":"unterkunft-2027.html"},
+    {"title":"Welche Anforderungen haben die Wanderungen?","text":"Streckenlänge, Schwierigkeit und Voraussetzungen werden nach Freigabe der jeweiligen Programmpunkte bekannt gegeben."},
+    {"title":"Sind Kinder und Hunde willkommen?","text":"Die Eignung der einzelnen Veranstaltungen und die Regeln für Hunde werden noch abgestimmt. Bitte frage bei besonderen Anforderungen das Organisationsteam.","url":"kontakt.html"},
+    {"title":"Wie steht es um Barrierefreiheit?","text":"Die Zugänglichkeit der jeweiligen Orte und Angebote ist noch nicht bestätigt. Individuelle Anforderungen können vorab mit dem Team besprochen werden.","url":"kontakt.html"},
+    {"title":"Kann ich Kunstwerke beitragen?","text":"Die Ausschreibung richtet sich an Berufs- und Hobbykünstler. Alle Bedingungen und Kontaktmöglichkeiten findest du in der bestehenden Ausschreibung.","url":"kunstausstellung-2027.html"},
+    {"title":"Was passiert bei schlechtem Wetter?","text":"Informationen zu möglichen Programmänderungen und Ersatzangeboten folgen nach Abstimmung."},
+    {"title":"Wie kann ich das Projekt unterstützen?","text":"Interessierte können sich beim Organisationsteam melden. Die Informationen zum freigegebenen Spendenkonto findest du auf der Spendenseite.","url":"spenden.html"}
+  ],
+  "wissen": [
+    {"title":"Der Wolf in Deutschland","text":"Informationen zur Biologie, Verbreitung und zum Zusammenleben von Mensch und Wolf stellt die Dokumentations- und Beratungsstelle des Bundes zum Thema Wolf (DBBW) bereit.","url":"https://dbb-wolf.de/","linkLabel":"Zur DBBW"},
+    {"title":"Wolfsmonitoring","text":"Monitoring erfasst und bewertet Nachweise, um Vorkommen und Entwicklung von Wolfspopulationen nachvollziehbar zu machen. Die DBBW bündelt Informationen der Bundesländer.","url":"https://dbb-wolf.de/","linkLabel":"Monitoring und Fachinformationen"},
+    {"title":"Herdenschutz","text":"Herdenschutz umfasst Maßnahmen, mit denen Weidetiere vor Übergriffen geschützt werden sollen. Empfehlungen und Fördermöglichkeiten können regional unterschiedlich sein.","url":"https://www.bundesumweltministerium.de/faqs/wolf","linkLabel":"Informationen des Bundesumweltministeriums"},
+    {"title":"Begegnungen mit Wölfen","text":"Wölfe sind Wildtiere. Verhaltenshinweise für Begegnungen und für Spaziergänge mit Hunden stellt das Bundesumweltministerium bereit.","url":"https://www.bundesumweltministerium.de/themen/artenschutz/nationaler-artenschutz/der-wolf-in-deutschland/wolfsbegegnungen-in-der-kulturlandschaft","linkLabel":"Offizielle Verhaltenshinweise"},
+    {"title":"Fakten und häufige Fragen","text":"Das Bundesamt für Naturschutz bietet Antworten zu häufigen Fragen rund um den Wolf sowie Verweise auf wissenschaftliche Veröffentlichungen.","url":"https://www.bfn.de/haeufig-gefragt-wolf","linkLabel":"Zum Bundesamt für Naturschutz"}
+  ],
+  "eifel": [
+    {"title":"Nationalpark Eifel","text":"Die Wolfstage sind in der Eifel und ihrer Umgebung geplant. Die Nationalparkverwaltung informiert über Natur, Besucherangebote und Möglichkeiten, die Region zu erkunden.","url":"https://nationalpark-eifel.de/","linkLabel":"Offizielle Nationalpark-Website"},
+    {"title":"Anreise und Mobilität","text":"Informationen zur Erreichbarkeit mit öffentlichen Verkehrsmitteln, unter anderem über Kall und Heimbach, findest du bei der Nationalparkverwaltung. Fahrpläne für 2027 bitte vor der Reise aktuell prüfen.","url":"https://nationalpark-eifel.de/anreise/","linkLabel":"Anreise planen"},
+    {"title":"Naturverträglich unterwegs","text":"Bitte beachte vor Ort die ausgewiesenen Wege, geltenden Schutzgebietsregeln und Hinweise der Nationalparkverwaltung. Wildtiere nicht stören oder füttern.","url":"https://nationalpark-eifel.de/","linkLabel":"Besucherinformationen"},
+    {"title":"Unterkunft und Reiseplanung","text":"Informationen zur vorgesehenen Gruppenunterkunft und zur Anreise für die Wolfstage findest du auf unserer Unterkunftsseite.","url":"unterkunft-2027.html"}
+  ]
+}

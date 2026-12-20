@@ -1,0 +1,143 @@
+{
+  "items": [
+    {
+      "year": 2027,
+      "status": "published",
+      "date": "2027-06-11",
+      "weekday": "Freitag",
+      "dateLabel": "11. Juni 2027",
+      "title": "Anreise und Eröffnungsdialoge",
+      "highlights": [
+        "Anreise der Projektbeteiligten",
+        "Projektvorstellung",
+        "Moderierter fachlicher Austausch",
+        "Eröffnungsdialoge"
+      ],
+      "location": "Basecamp – Großes Kaminzimmer"
+    },
+    {
+      "year": 2027,
+      "status": "published",
+      "date": "2027-06-12",
+      "weekday": "Samstag",
+      "dateLabel": "12. Juni 2027",
+      "title": "Kunst, Artenschutz und interdisziplinärer Austausch",
+      "highlights": [
+        "Vernissage zur Kunstausstellung",
+        "Eröffnung der Kunstausstellung durch Kurator und Künstler*innen",
+        "Impulsvorträge der beteiligten Vereine und Verbände",
+        "Moderierter interdisziplinärer Fachaustausch",
+        "Diskussion mit Publikumsbeteiligung"
+      ],
+      "focus": "„Mehr als 30 Jahre Artenschutz – Zwischen Erfolgen und Frustrationen.“",
+      "organizations": [
+        "AWB",
+        "GzSdW",
+        "NI",
+        "Freundeskreis",
+        "Taskforce Artenschutz",
+        "NABU BB"
+      ],
+      "location": "Basecamp – Großes Kaminzimmer"
+    },
+    {
+      "year": 2027,
+      "status": "published",
+      "date": "2027-06-13",
+      "weekday": "Sonntag",
+      "dateLabel": "13. Juni 2027",
+      "title": "Gefühle und Stimmungen in der Mensch-Wolf-Beziehung",
+      "highlights": [
+        "Fachvortrag",
+        "Lesung",
+        "Filmpremiere",
+        "Podiumsdiskussion",
+        "Begleitende Kunstausstellung im Foyer"
+      ],
+      "contributors": [
+        "Dr. Thorsten Gieser",
+        "Olaf Müller",
+        "Florian Hümmer",
+        "Weitere Diskussionsteilnehmer"
+      ],
+      "location": "Kurhaus – Kleiner Kursaal und Foyer"
+    },
+    {
+      "year": 2027,
+      "status": "published",
+      "date": "2027-06-14",
+      "weekday": "Montag",
+      "dateLabel": "14. Juni 2027",
+      "title": "Exkursion, Jägerschaft und regionale Politik",
+      "highlights": [
+        "Geführte Exkursion",
+        "Dialogformate mit der Jägerschaft und regionalen Politik",
+        "Fachvorträge und Gesprächsformate",
+        "Monitoring der Kreisjägerschaft Euskirchen",
+        "Zukünftiger Umgang mit dem polarisierenden Thema Wolf"
+      ],
+      "location": "Basecamp und Exkursionsgebiet"
+    },
+    {
+      "year": 2027,
+      "status": "published",
+      "date": "2027-06-15",
+      "weekday": "Dienstag",
+      "dateLabel": "15. Juni 2027",
+      "title": "Thementag: Herdenschutz",
+      "highlights": [
+        "Expertenvorträge",
+        "Fachlicher Austausch",
+        "Filmvorführung"
+      ],
+      "contributors": [
+        "Hanno Pilartz",
+        "Michael Eichhorn",
+        "Joep v.d. Vlasakker",
+        "Claudia Lausberg (Schäferin)"
+      ],
+      "location": "Basecamp – Großes Kaminzimmer"
+    },
+    {
+      "year": 2027,
+      "status": "published",
+      "date": "2027-06-16",
+      "weekday": "Mittwoch",
+      "dateLabel": "16. Juni 2027",
+      "title": "Naturerlebnis und gemeinsamer Austausch",
+      "highlights": [
+        "Geführte Exkursion",
+        "Gemeinsames Lagerfeuer"
+      ],
+      "location": "Basecamp und Exkursionsgebiet"
+    },
+    {
+      "year": 2027,
+      "status": "published",
+      "date": "2027-06-17",
+      "weekday": "Donnerstag",
+      "dateLabel": "17. Juni 2027",
+      "title": "Zwischen Wolf und Hund – vergleichende Verhaltensbetrachtungen",
+      "highlights": [
+        "Vergleichende Verhaltensbetrachtungen von Wolf und Hund",
+        "Themenschwerpunkt Wolfshybriden",
+        "Fortbildungsmöglichkeit für Hundetrainer und weitere Interessierte"
+      ],
+      "speaker": "Michael Eichhorn",
+      "location": "Basecamp – Großes Kaminzimmer"
+    },
+    {
+      "year": 2027,
+      "status": "published",
+      "date": "2027-06-18",
+      "weekday": "Freitag",
+      "dateLabel": "18. Juni 2027",
+      "title": "Gemeinsamer Abschluss",
+      "highlights": [
+        "Gemeinsames Frühstück",
+        "Verabschiedung",
+        "Abreise"
+      ]
+    }
+  ]
+}

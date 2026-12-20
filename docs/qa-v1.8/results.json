@@ -1,0 +1,73 @@
+{
+  "mode": "Embedded Chromium, local HTTP navigation blocked by administrator",
+  "static_pages": [
+    "blog-0f53d9c45fbd.html",
+    "blog-1376f7f857b2.html",
+    "blog-18690177a443.html",
+    "blog-2a010e912c8c.html",
+    "blog-47a7d695b7ff.html",
+    "blog-6106c52eabb3.html",
+    "blog-88bf62bce675.html",
+    "blog-910e7a9c97f0.html",
+    "blog-93e343ec9a5e.html",
+    "blog-b6cc5040159a.html",
+    "blog-c0f41829e3ab.html",
+    "blog-f85e66513375.html",
+    "blog.html",
+    "datenschutz.html",
+    "impressum.html",
+    "index.html",
+    "kontakt.html",
+    "kunstausstellung-2027.html",
+    "kunstgalerie-2027.html",
+    "programm-2027.html",
+    "projekt.html",
+    "spenden.html",
+    "teilnahme-2027.html",
+    "teilnahmebedingungen.html",
+    "unterkunft-2027.html"
+  ],
+  "checks": [
+    {
+      "width": 320,
+      "result": "passed"
+    },
+    {
+      "width": 360,
+      "result": "passed"
+    },
+    {
+      "width": 390,
+      "result": "passed"
+    },
+    {
+      "width": 430,
+      "result": "passed"
+    },
+    {
+      "width": 768,
+      "result": "passed"
+    },
+    {
+      "width": 1024,
+      "result": "passed"
+    },
+    {
+      "width": 1398,
+      "result": "passed"
+    },
+    {
+      "width": 1440,
+      "result": "passed"
+    },
+    {
+      "width": 1920,
+      "result": "passed"
+    },
+    {
+      "width": 2560,
+      "result": "passed"
+    }
+  ],
+  "errors": []
+}
