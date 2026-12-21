@@ -120,6 +120,12 @@ def make_root_relative_html(html_str):
             el['srcset']=', '.join(parts)
     return str(soup)
 
+def asset_ver(rel_path):
+    p=ROOT/rel_path
+    if not p.is_file():return rel_path
+    digest=hashlib.sha256(p.read_bytes()).hexdigest()[:8]
+    return f'{rel_path}?v={digest}'
+
 def page(path,title,desc,body,og='hero.webp',schema=None,canonical_path=None,include_sitemap=True,extra_head='',extra_scripts=None,clean_dir=None):
     body=typography(body)
     cpath=canonical_path if canonical_path is not None else ('' if path=='index.html' else path)
@@ -127,8 +133,9 @@ def page(path,title,desc,body,og='hero.webp',schema=None,canonical_path=None,inc
     if include_sitemap:PAGES.append(canonical)
     title=title+' | COEXISTENCE WALK' if path!='index.html' else title
     schema_tags=f'<script type="application/ld+json">{json.dumps(schema,ensure_ascii=False).replace("<",chr(92)+"u003c")}</script>' if schema else ''
-    scripts_html=''.join(f'<script src="{h(src)}" defer></script>' for src in ([MEDIA+'site.js']+(extra_scripts or [])))
-    html_out=f'''<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{h(title)}</title><meta name="description" content="{h(desc)}"><link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:title" content="{h(title)}"><meta property="og:description" content="{h(desc)}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{BASE+MEDIA+og}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#171d14">{extra_head}<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="{MEDIA}site.css"><noscript><style>@media(max-width:1100px){{.nav{{display:block;position:static;max-height:none}}.header{{position:static}}.header-inner{{display:block}}.menu{{display:none}}}}</style></noscript>{schema_tags}</head><body>{header(path)}<main id="main">{body}</main>{footer()}{cookie_banner()}{image_dialog()}{scripts_html}</body></html>'''
+    scripts_html=''.join(f'<script src="{h(asset_ver(src))}" defer></script>' for src in ([MEDIA+'site.js']+(extra_scripts or [])))
+    css_href=asset_ver(MEDIA+'site.css')
+    html_out=f'''<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{h(title)}</title><meta name="description" content="{h(desc)}"><link rel="canonical" href="{canonical}"><meta property="og:type" content="website"><meta property="og:title" content="{h(title)}"><meta property="og:description" content="{h(desc)}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{BASE+MEDIA+og}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#171d14">{extra_head}<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="{css_href}"><noscript><style>@media(max-width:1100px){{.nav{{display:block;position:static;max-height:none}}.header{{position:static}}.header-inner{{display:block}}.menu{{display:none}}}}</style></noscript>{schema_tags}</head><body>{header(path)}<main id="main">{body}</main>{footer()}{cookie_banner()}{image_dialog()}{scripts_html}</body></html>'''
     write(path,html_out)
     if clean_dir:
         write(f'{clean_dir}/index.html',make_root_relative_html(html_out))
@@ -335,21 +342,23 @@ for d in program:
         f'{d_loc}'
         f'</span>'
         f'</label>'
+        f'<div class="reg-day-right">'
+        f'<span class="reg-day-count" data-day-count>0/{len(bookable_items)} Pkt.</span>'
         f'<span class="reg-cap-badge" data-day-cap="{d_date}">Buchbar</span>'
+        f'<button type="button" class="reg-day-expand" data-day-expand aria-expanded="false" aria-controls="panel-{d_date}">Details</button>'
         f'</div>'
+        f'</div>'
+        f'<div class="reg-items-panel" id="panel-{d_date}" hidden>'
         f'<ul class="reg-items-list">{"".join(items_li)}</ul>'
+        f'</div>'
         f'</div>'
     )
 
-anmeldung_body=ph('Anmeldung 2027',E['edition'],f'{DATE} · {E["city"]} · Anmeldung ohne Benutzerkonto')+sec(f'''
-<div class="reg-shell" id="cw2027-registration-app">
-  <div id="reg-live-banner" class="reg-banner" role="status" aria-live="polite">
-    <div>
-      <strong>Anmeldung zum COEXISTENCE WALK 2027</strong>
-      <p>Melde dich ohne Benutzerkonto für die gesamte Veranstaltung oder einzelne Tage und Programmpunkte an. Pflichtfelder sind mit <span class="reg-req">*</span> gekennzeichnet.</p>
-    </div>
-  </div>
+reg_facts=f'''<div class="facts"><div class="wrap facts-inner"><div class="fact"><b>{h(DATE)}</b><span>{days} Veranstaltungstage</span></div><div class="fact"><b><span class="place-name">{h(E['city'])}</span></b><span>{h(E['region'])}</span></div><div class="fact"><b>Ohne Konto</b><span>Änderung &amp; Storno per Link</span></div><div class="fact"><b id="reg-fact-availability">Geöffnet</b><span id="reg-fact-availability-sub">Automatische Warteliste</span></div></div></div>'''
 
+anmeldung_body=ph('Anmeldung 2027',E['edition'],f'Gemeinsam unterwegs in {E["city"]} – melde dich ohne Benutzerkonto für die gesamte Woche oder einzelne Tage an.')+reg_facts+sec(f'''
+<div id="cw2027-registration-app">
+  <div id="reg-live-banner" class="reg-banner" role="status" aria-live="polite" hidden></div>
   <div id="reg-verify-view" hidden aria-live="polite"></div>
   <div id="reg-result-view" hidden aria-live="polite"></div>
   <div id="reg-manage-header" class="reg-manage-header" hidden></div>
@@ -359,244 +368,281 @@ anmeldung_body=ph('Anmeldung 2027',E['edition'],f'{DATE} · {E["city"]} · Anmel
     <ul id="reg-error-list"></ul>
   </div>
 
-  <form id="cw2027-form" novalidate>
-    <fieldset class="reg-fieldset">
-      <legend><span class="reg-step-eyebrow">01 / Kontaktdaten</span>Persönliche Angaben</legend>
-      <p class="reg-section-intro">Wir erheben ausschließlich die für die Veranstaltungsdurchführung und Bestätigung erforderlichen Kontaktdaten.</p>
-      <div class="reg-grid">
-        <div class="reg-field">
-          <label class="reg-label" for="reg-salutation">Anrede <span class="reg-opt">(optional)</span></label>
-          <select class="reg-select" id="reg-salutation" name="salutation" aria-describedby="err-salutation">
-            <option value="">Keine Angabe</option>
-            <option value="Frau">Frau</option>
-            <option value="Herr">Herr</option>
-            <option value="Divers">Divers</option>
-          </select>
-          <p class="reg-field-error" id="err-salutation"></p>
-        </div>
-
-        <div class="reg-field">
-          <label class="reg-label" for="reg-academic-title">Akademischer Titel <span class="reg-opt">(optional)</span></label>
-          <input class="reg-input" type="text" id="reg-academic-title" name="academicTitle" maxlength="60" autocomplete="honorific-prefix" placeholder="z. B. Dr., Prof." aria-describedby="err-academicTitle">
-          <p class="reg-field-error" id="err-academicTitle"></p>
-        </div>
-
-        <div class="reg-field">
-          <label class="reg-label" for="reg-first-name">Vorname <span class="reg-req" aria-hidden="true">*</span></label>
-          <input class="reg-input" type="text" id="reg-first-name" name="firstName" required maxlength="100" autocomplete="given-name" aria-describedby="err-firstName">
-          <p class="reg-field-error" id="err-firstName"></p>
-        </div>
-
-        <div class="reg-field">
-          <label class="reg-label" for="reg-last-name">Nachname <span class="reg-req" aria-hidden="true">*</span></label>
-          <input class="reg-input" type="text" id="reg-last-name" name="lastName" required maxlength="100" autocomplete="family-name" aria-describedby="err-lastName">
-          <p class="reg-field-error" id="err-lastName"></p>
-        </div>
-
-        <div class="reg-field">
-          <label class="reg-label" for="reg-email">E-Mail-Adresse <span class="reg-req" aria-hidden="true">*</span></label>
-          <input class="reg-input" type="email" id="reg-email" name="email" required maxlength="254" autocomplete="email" inputmode="email" aria-describedby="hint-email err-email">
-          <p class="reg-hint" id="hint-email">An diese Adresse senden wir den Bestätigungs- sowie deinen persönlichen Änderungs- und Stornierungslink.</p>
-          <p class="reg-field-error" id="err-email"></p>
-        </div>
-
-        <div class="reg-field">
-          <label class="reg-label" for="reg-phone">Telefonnummer <span class="reg-opt">(optional)</span></label>
-          <input class="reg-input" type="tel" id="reg-phone" name="phone" maxlength="40" autocomplete="tel" inputmode="tel" placeholder="Für kurzfristige Rückfragen vor Ort" aria-describedby="err-phone">
-          <p class="reg-field-error" id="err-phone"></p>
-        </div>
-      </div>
-    </fieldset>
-
-    <fieldset class="reg-fieldset">
-      <legend><span class="reg-step-eyebrow">02 / Tage &amp; Formate</span>Veranstaltungsprogramm 2027</legend>
-      <p class="reg-section-intro">Wähle die gesamte Veranstaltungswoche oder stelle dir einzelne Veranstaltungstage und öffentlich buchbare Programmpunkte (Wanderungen, Fachvorträge, Diskussionsrunden, Kunstausstellung und interdisziplinärer Austausch) individuell zusammen.</p>
-
-      <div class="reg-field">
-        <span class="reg-label">Teilnahmeumfang <span class="reg-req" aria-hidden="true">*</span></span>
-        <div class="reg-choice-grid" role="radiogroup" aria-label="Teilnahmeumfang">
-          <label class="reg-choice-card" for="scope-full">
-            <input type="radio" id="scope-full" name="participationScope" value="full">
-            <span class="reg-choice-body">
-              <strong>Gesamte Veranstaltung (11.–18. Juni 2027)</strong>
-              <span>Alle acht Veranstaltungstage mit allen öffentlich buchbaren Programmpunkten vormerken.</span>
-            </span>
-          </label>
-          <label class="reg-choice-card" for="scope-single">
-            <input type="radio" id="scope-single" name="participationScope" value="single_days">
-            <span class="reg-choice-body">
-              <strong>Einzelne Veranstaltungstage &amp; Programmpunkte</strong>
-              <span>Gezielte Mehrfachauswahl einzelner Tage und Formate aus dem Programm 2027.</span>
-            </span>
-          </label>
-        </div>
-        <p class="reg-field-error" id="err-participationScope"></p>
-      </div>
-
-      <div class="reg-filter-bar" role="toolbar" aria-label="Programmformate filtern">
-        {filter_pills_html}
-      </div>
-
-      <div class="reg-selection-bar">
-        <strong id="reg-selection-counter" aria-live="polite">Ausgewählt: 0 von 8 Veranstaltungstagen · 0 Programmpunkte</strong>
-        <div class="reg-selection-actions">
-          <button type="button" class="reg-link-btn" id="btn-select-visible">Angezeigte Formate auswählen</button>
-          <button type="button" class="reg-link-btn" id="btn-clear-program">Auswahl zurücksetzen</button>
-        </div>
-      </div>
-
-      <p class="reg-field-error" id="err-selectedProgram"></p>
-      <div class="reg-days-list">
-        {''.join(day_cards_html)}
-      </div>
-    </fieldset>
-
-    <fieldset class="reg-fieldset">
-      <legend><span class="reg-step-eyebrow">03 / Logistik &amp; Begleitung</span>Organisation und Anreise</legend>
-      <p class="reg-section-intro">Angaben zur Anreiseplanung sowie verbindliche Angabe zu mitgebrachten Hunden.</p>
-
-      <div class="reg-grid">
-        <div class="reg-field">
-          <label class="reg-label" for="reg-arrival-date">Anreisedatum <span class="reg-opt">(optional)</span></label>
-          <input class="reg-input" type="date" id="reg-arrival-date" name="arrivalDate" min="2027-06-01" max="2027-06-25" aria-describedby="err-arrivalDate">
-          <p class="reg-field-error" id="err-arrivalDate"></p>
-        </div>
-
-        <div class="reg-field">
-          <label class="reg-label" for="reg-departure-date">Abreisedatum <span class="reg-opt">(optional)</span></label>
-          <input class="reg-input" type="date" id="reg-departure-date" name="departureDate" min="2027-06-01" max="2027-06-30" aria-describedby="err-departureDate">
-          <p class="reg-field-error" id="err-departureDate"></p>
-        </div>
-
-        <div class="reg-field">
-          <label class="reg-label" for="reg-travel-mode">Anreiseart <span class="reg-opt">(optional)</span></label>
-          <select class="reg-select" id="reg-travel-mode" name="travelMode" aria-describedby="err-travelMode">
-            <option value="">Keine Angabe</option>
-            <option value="pkw">PKW</option>
-            <option value="bahn">Bahn</option>
-            <option value="fahrrad">Fahrrad</option>
-            <option value="zu_fuss">Zu Fuß</option>
-            <option value="sonstiges">Sonstiges</option>
-          </select>
-          <p class="reg-field-error" id="err-travelMode"></p>
-        </div>
-
-        <div class="reg-field" style="justify-content:flex-end">
-          <div class="reg-check-row">
-            <input type="checkbox" id="reg-carpool" name="carpoolInterest">
-            <label for="reg-carpool"><strong>Interesse an einer Fahrgemeinschaft</strong> <span class="reg-opt">(optional)</span></label>
+  <div class="reg-layout">
+    <div class="reg-main">
+      <form id="cw2027-form" novalidate>
+        <div class="reg-section" id="sec-person" role="group" aria-labelledby="h-sec-person">
+          <div class="reg-section-head">
+            <p class="eyebrow">01 / Kontaktdaten</p>
+            <h2 id="h-sec-person">Persönliche Angaben</h2>
+            <p class="reg-section-intro">Nach dem Grundsatz der Datensparsamkeit erheben wir nur die für deine Anmeldung und Bestätigung notwendigen Kontaktdaten. Pflichtfelder sind mit <span class="reg-req">*</span> markiert.</p>
           </div>
-        </div>
-
-        <div class="reg-field reg-span-2">
-          <span class="reg-label">Hund wird mitgebracht <span class="reg-req" aria-hidden="true">*</span></span>
-          <div class="reg-inline-radios" role="radiogroup" aria-label="Hund wird mitgebracht">
-            <label class="reg-choice-card" for="dog-yes">
-              <input type="radio" id="dog-yes" name="bringsDog" value="yes">
-              <span class="reg-choice-body"><strong>Ja</strong></span>
-            </label>
-            <label class="reg-choice-card" for="dog-no">
-              <input type="radio" id="dog-no" name="bringsDog" value="no">
-              <span class="reg-choice-body"><strong>Nein</strong></span>
-            </label>
-          </div>
-          <p class="reg-field-error" id="err-bringsDog"></p>
-
-          <div id="dog-count-group" class="reg-field reg-conditional" hidden>
-            <label class="reg-label" for="reg-dog-count">Anzahl der Hunde <span class="reg-req" aria-hidden="true">*</span></label>
-            <input class="reg-input" type="number" id="reg-dog-count" name="dogCount" min="1" max="5" step="1" inputmode="numeric" disabled aria-describedby="hint-dog-count err-dogCount">
-            <p class="reg-hint" id="hint-dog-count">Bitte beachte die Leinenpflicht sowie die Hinweise zu mitgeführten Hunden in den <a href="teilnahmebedingungen.html">Teilnahmebedingungen</a>.</p>
-            <p class="reg-field-error" id="err-dogCount"></p>
-          </div>
-        </div>
-      </div>
-    </fieldset>
-
-    <fieldset class="reg-fieldset">
-      <legend><span class="reg-step-eyebrow">04 / Bedingungen &amp; Einwilligungen</span>Rechtliches und Datenschutz</legend>
-      <p class="reg-section-intro">Keine Einwilligung ist vorausgewählt. Freiwillige Einwilligungen sind keine Voraussetzung für die Teilnahme und können jederzeit widerrufen werden.</p>
-
-      <div class="reg-legal-list">
-        <div id="reg-legal-mandatory-wrap" class="reg-legal-list">
-          <div>
-            <div class="reg-check-row">
-              <input type="checkbox" id="reg-terms" name="acceptedTerms" required aria-describedby="err-acceptedTerms">
-              <label for="reg-terms">Ich habe die <a href="teilnahmebedingungen.html" target="_blank" rel="noopener">Teilnahmebedingungen</a> gelesen und akzeptiere diese. <span class="reg-req" aria-hidden="true">*</span></label>
+          <div class="reg-grid">
+            <div class="reg-field">
+              <label class="reg-label" for="reg-salutation">Anrede <span class="reg-opt">(optional)</span></label>
+              <select class="reg-select" id="reg-salutation" name="salutation" aria-describedby="err-salutation">
+                <option value="">Keine Angabe</option>
+                <option value="Frau">Frau</option>
+                <option value="Herr">Herr</option>
+                <option value="Divers">Divers</option>
+              </select>
+              <p class="reg-field-error" id="err-salutation"></p>
             </div>
-            <p class="reg-field-error" id="err-acceptedTerms"></p>
-          </div>
 
-          <div>
-            <div class="reg-check-row">
-              <input type="checkbox" id="reg-privacy" name="acknowledgedPrivacy" required aria-describedby="err-acknowledgedPrivacy">
-              <label for="reg-privacy">Ich habe die <a href="datenschutz.html#anmeldung-2027" target="_blank" rel="noopener">Datenschutzhinweise</a> zur Veranstaltungsanmeldung zur Kenntnis genommen. <span class="reg-req" aria-hidden="true">*</span></label>
+            <div class="reg-field">
+              <label class="reg-label" for="reg-academic-title">Akademischer Titel <span class="reg-opt">(optional)</span></label>
+              <input class="reg-input" type="text" id="reg-academic-title" name="academicTitle" maxlength="60" autocomplete="honorific-prefix" placeholder="z. B. Dr., Prof." aria-describedby="err-academicTitle">
+              <p class="reg-field-error" id="err-academicTitle"></p>
             </div>
-            <p class="reg-field-error" id="err-acknowledgedPrivacy"></p>
-          </div>
 
-          <div>
-            <div class="reg-check-row">
-              <input type="checkbox" id="reg-org-notes" name="acknowledgedOrgNotes" required aria-describedby="err-acknowledgedOrgNotes">
-              <label for="reg-org-notes">Ich habe die <a href="teilnahmebedingungen.html#teilnahmehinweise" target="_blank" rel="noopener">organisatorischen Teilnahmehinweise</a> zur Kenntnis genommen. <span class="reg-req" aria-hidden="true">*</span></label>
+            <div class="reg-field">
+              <label class="reg-label" for="reg-first-name">Vorname <span class="reg-req" aria-hidden="true">*</span></label>
+              <input class="reg-input" type="text" id="reg-first-name" name="firstName" required maxlength="100" autocomplete="given-name" aria-describedby="err-firstName">
+              <p class="reg-field-error" id="err-firstName"></p>
             </div>
-            <p class="reg-field-error" id="err-acknowledgedOrgNotes"></p>
+
+            <div class="reg-field">
+              <label class="reg-label" for="reg-last-name">Nachname <span class="reg-req" aria-hidden="true">*</span></label>
+              <input class="reg-input" type="text" id="reg-last-name" name="lastName" required maxlength="100" autocomplete="family-name" aria-describedby="err-lastName">
+              <p class="reg-field-error" id="err-lastName"></p>
+            </div>
+
+            <div class="reg-field">
+              <label class="reg-label" for="reg-email">E-Mail-Adresse <span class="reg-req" aria-hidden="true">*</span></label>
+              <input class="reg-input" type="email" id="reg-email" name="email" required maxlength="254" autocomplete="email" inputmode="email" aria-describedby="hint-email err-email">
+              <p class="reg-hint" id="hint-email">Für deine Bestätigung sowie deinen persönlichen Änderungs- und Stornierungslink.</p>
+              <p class="reg-field-error" id="err-email"></p>
+            </div>
+
+            <div class="reg-field">
+              <label class="reg-label" for="reg-phone">Telefonnummer <span class="reg-opt">(optional)</span></label>
+              <input class="reg-input" type="tel" id="reg-phone" name="phone" maxlength="40" autocomplete="tel" inputmode="tel" placeholder="Für kurzfristige Rückfragen vor Ort" aria-describedby="err-phone">
+              <p class="reg-field-error" id="err-phone"></p>
+            </div>
           </div>
         </div>
 
-        <div class="reg-check-row is-optional">
-          <input type="checkbox" id="reg-consent-media" name="consentMedia">
-          <label for="reg-consent-media"><strong>Freiwillige Foto- und Videoeinwilligung:</strong> Ich willige ein, dass während des Coexistence Walk 2027 aufgenommene Fotos und Videos, auf denen ich erkennbar bin, für die nicht-kommerzielle Berichterstattung und Öffentlichkeitsarbeit des Projekts (Website, Pressearbeit, Projektarchiv) verwendet werden dürfen (<a href="teilnahmebedingungen.html" target="_blank" rel="noopener">Details</a>). Die Einwilligung ist jederzeit mit Wirkung für die Zukunft widerrufbar.</label>
-        </div>
+        <div class="reg-section" id="sec-program" role="group" aria-labelledby="h-sec-program">
+          <div class="reg-section-head">
+            <p class="eyebrow">02 / Tage &amp; Formate</p>
+            <h2 id="h-sec-program">Veranstaltungsprogramm 2027</h2>
+            <p class="reg-section-intro">Nimm an der gesamten Veranstaltungswoche teil oder wähle gezielt einzelne Tage und öffentlich buchbare Programmpunkte. Über „Details“ kannst du jeden Tag einzeln anpassen.</p>
+          </div>
 
-        <div class="reg-check-row is-optional">
-          <input type="checkbox" id="reg-consent-newsletter" name="consentNewsletter">
-          <label for="reg-consent-newsletter"><strong>Freiwillige Newsletter-Einwilligung:</strong> Ich möchte per E-Mail über Neuigkeiten, Programmhinweise und künftige Veranstaltungen des Coexistence Walk informiert werden (<a href="datenschutz.html#anmeldung-2027" target="_blank" rel="noopener">Datenschutzhinweise</a>). Abmeldung jederzeit möglich.</label>
-        </div>
-      </div>
-
-      <div id="reg-turnstile-wrap" class="turnstile-wrap">
-        <span class="reg-label">Spam-Schutz (Cloudflare Turnstile) <span class="reg-req" aria-hidden="true">*</span></span>
-        <p class="reg-hint">Zum Schutz vor automatisierten Spam-Anmeldungen prüfen wir diese Anfrage über Cloudflare Turnstile (<a href="datenschutz.html#anmeldung-2027" target="_blank" rel="noopener">Datenschutzhinweis</a>).</p>
-        <div id="turnstile-container" class="turnstile-box"></div>
-        <p id="turnstile-status-note" class="mini"></p>
-        <p class="reg-field-error" id="err-turnstileToken"></p>
-      </div>
-
-      <div class="reg-submit-bar">
-        <button type="submit" class="btn" id="reg-submit-btn">Verbindlich anmelden</button>
-        <span class="mini">Nach dem Absenden erhältst du eine E-Mail zur Verifizierung deiner Adresse.</span>
-      </div>
-    </fieldset>
-  </form>
-
-  <div id="reg-danger-zone" class="reg-danger-zone" hidden>
-    <h3>Stornierung und DSGVO-Datenlöschung</h3>
-    <p class="mini">Wenn du nicht teilnehmen kannst, storniere bitte deine Anmeldung, damit Wartelistenplätze nachrücken können. Alternativ kannst du sämtliche zu deiner Anmeldung gespeicherten personenbezogenen Daten sofort und vollständig löschen.</p>
-    <div class="actions">
-      <button type="button" class="btn danger-outline" id="btn-cancel-registration">Teilnahme stornieren</button>
-      <button type="button" class="btn danger" id="btn-delete-gdpr">Alle Daten gemäß DSGVO löschen</button>
-    </div>
-  </div>
-
-  <details class="reg-recover-box" id="reg-recover-details">
-    <summary>Bereits angemeldet? Persönlichen Änderungs-, Stornierungs- oder Verifizierungslink erneut per E-Mail anfordern</summary>
-    <div class="reg-recover-inner">
-      <p class="mini">Gib die E-Mail-Adresse ein, mit der du dich angemeldet hast. Aus Sicherheitsgründen wird dir ein neuer persönlicher Link zugesendet.</p>
-      <form id="recover-form" novalidate>
-        <div class="reg-grid">
           <div class="reg-field">
-            <label class="reg-label" for="recover-email">E-Mail-Adresse</label>
-            <input class="reg-input" type="email" id="recover-email" maxlength="254" required autocomplete="email">
+            <span class="reg-label">Teilnahmeumfang <span class="reg-req" aria-hidden="true">*</span></span>
+            <div class="reg-choice-grid" role="radiogroup" aria-label="Teilnahmeumfang">
+              <label class="reg-choice-card" for="scope-full">
+                <input type="radio" id="scope-full" name="participationScope" value="full">
+                <span class="reg-choice-body">
+                  <strong>Gesamte Veranstaltung</strong>
+                  <span>Alle 8 Tage (11.–18. Juni 2027) mit allen öffentlich buchbaren Programmpunkten.</span>
+                </span>
+              </label>
+              <label class="reg-choice-card" for="scope-single">
+                <input type="radio" id="scope-single" name="participationScope" value="single_days">
+                <span class="reg-choice-body">
+                  <strong>Einzelne Veranstaltungstage</strong>
+                  <span>Individuelle Mehrfachauswahl einzelner Tage, Wanderungen, Vorträge und Dialogformate.</span>
+                </span>
+              </label>
+            </div>
+            <p class="reg-field-error" id="err-participationScope"></p>
           </div>
-          <div class="reg-field" style="justify-content:flex-end">
-            <button type="submit" class="btn outline" id="recover-submit-btn">Link per E-Mail anfordern</button>
+
+          <div class="reg-filter-bar" role="toolbar" aria-label="Programmformate filtern">
+            {filter_pills_html}
+          </div>
+
+          <div class="reg-selection-bar">
+            <strong id="reg-selection-counter" aria-live="polite">Ausgewählt: 0 von 8 Veranstaltungstagen · 0 Programmpunkte</strong>
+            <div class="reg-selection-actions">
+              <button type="button" class="reg-link-btn" id="btn-select-visible">Angezeigte auswählen</button>
+              <button type="button" class="reg-link-btn" id="btn-clear-program">Zurücksetzen</button>
+            </div>
+          </div>
+
+          <p class="reg-field-error" id="err-selectedProgram"></p>
+          <div class="reg-days-list">
+            {''.join(day_cards_html)}
           </div>
         </div>
-        <div id="recover-turnstile-container" class="turnstile-box" style="margin-top:.75rem"></div>
-        <p id="recover-feedback" class="mini" role="status" aria-live="polite"></p>
+
+        <div class="reg-section" id="sec-travel" role="group" aria-labelledby="h-sec-travel">
+          <div class="reg-section-head">
+            <p class="eyebrow">03 / Logistik &amp; Begleitung</p>
+            <h2 id="h-sec-travel">Organisation und Anreise</h2>
+            <p class="reg-section-intro">Optionale Angaben zu deiner Anreise sowie die verbindliche Angabe zu mitgebrachten Hunden.</p>
+          </div>
+
+          <div class="reg-grid">
+            <div class="reg-field">
+              <label class="reg-label" for="reg-arrival-date">Anreisedatum <span class="reg-opt">(optional)</span></label>
+              <input class="reg-input" type="date" id="reg-arrival-date" name="arrivalDate" min="2027-06-01" max="2027-06-25" aria-describedby="err-arrivalDate">
+              <p class="reg-field-error" id="err-arrivalDate"></p>
+            </div>
+
+            <div class="reg-field">
+              <label class="reg-label" for="reg-departure-date">Abreisedatum <span class="reg-opt">(optional)</span></label>
+              <input class="reg-input" type="date" id="reg-departure-date" name="departureDate" min="2027-06-01" max="2027-06-30" aria-describedby="err-departureDate">
+              <p class="reg-field-error" id="err-departureDate"></p>
+            </div>
+
+            <div class="reg-field">
+              <label class="reg-label" for="reg-travel-mode">Anreiseart <span class="reg-opt">(optional)</span></label>
+              <select class="reg-select" id="reg-travel-mode" name="travelMode" aria-describedby="err-travelMode">
+                <option value="">Keine Angabe</option>
+                <option value="pkw">PKW</option>
+                <option value="bahn">Bahn</option>
+                <option value="fahrrad">Fahrrad</option>
+                <option value="zu_fuss">Zu Fuß</option>
+                <option value="sonstiges">Sonstiges</option>
+              </select>
+              <p class="reg-field-error" id="err-travelMode"></p>
+            </div>
+
+            <div class="reg-field" style="justify-content:flex-end">
+              <div class="reg-check-row">
+                <input type="checkbox" id="reg-carpool" name="carpoolInterest">
+                <label for="reg-carpool"><strong>Interesse an einer Fahrgemeinschaft</strong> <span class="reg-opt">(optional)</span></label>
+              </div>
+            </div>
+
+            <div class="reg-field reg-span-2">
+              <span class="reg-label">Hund wird mitgebracht <span class="reg-req" aria-hidden="true">*</span></span>
+              <div class="reg-inline-radios" role="radiogroup" aria-label="Hund wird mitgebracht">
+                <label class="reg-choice-card" for="dog-yes">
+                  <input type="radio" id="dog-yes" name="bringsDog" value="yes">
+                  <span class="reg-choice-body"><strong>Ja</strong></span>
+                </label>
+                <label class="reg-choice-card" for="dog-no">
+                  <input type="radio" id="dog-no" name="bringsDog" value="no">
+                  <span class="reg-choice-body"><strong>Nein</strong></span>
+                </label>
+              </div>
+              <p class="reg-field-error" id="err-bringsDog"></p>
+
+              <div id="dog-count-group" class="reg-field reg-conditional" hidden>
+                <label class="reg-label" for="reg-dog-count">Anzahl der Hunde <span class="reg-req" aria-hidden="true">*</span></label>
+                <input class="reg-input" type="number" id="reg-dog-count" name="dogCount" min="1" max="5" step="1" inputmode="numeric" disabled aria-describedby="hint-dog-count err-dogCount">
+                <p class="reg-hint" id="hint-dog-count">Bitte beachte die Leinenpflicht sowie die Hinweise zu mitgeführten Hunden in den <a href="teilnahmebedingungen.html">Teilnahmebedingungen</a>.</p>
+                <p class="reg-field-error" id="err-dogCount"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reg-section" id="sec-legal" role="group" aria-labelledby="h-sec-legal">
+          <div class="reg-section-head">
+            <p class="eyebrow">04 / Abschluss</p>
+            <h2 id="h-sec-legal">Rechtliches und Datenschutz</h2>
+            <p class="reg-section-intro">Keine Einwilligung ist vorausgewählt. Freiwillige Einwilligungen sind keine Voraussetzung für die Teilnahme und jederzeit widerrufbar.</p>
+          </div>
+
+          <div id="reg-legal-mandatory-wrap" class="reg-legal-list">
+            <div>
+              <div class="reg-check-row">
+                <input type="checkbox" id="reg-terms" name="acceptedTerms" required aria-describedby="err-acceptedTerms">
+                <label for="reg-terms">Ich habe die <a href="teilnahmebedingungen.html" target="_blank" rel="noopener">Teilnahmebedingungen</a> gelesen und akzeptiere diese. <span class="reg-req" aria-hidden="true">*</span></label>
+              </div>
+              <p class="reg-field-error" id="err-acceptedTerms"></p>
+            </div>
+
+            <div>
+              <div class="reg-check-row">
+                <input type="checkbox" id="reg-privacy" name="acknowledgedPrivacy" required aria-describedby="err-acknowledgedPrivacy">
+                <label for="reg-privacy">Ich habe die <a href="datenschutz.html#anmeldung-2027" target="_blank" rel="noopener">Datenschutzhinweise</a> zur Veranstaltungsanmeldung zur Kenntnis genommen. <span class="reg-req" aria-hidden="true">*</span></label>
+              </div>
+              <p class="reg-field-error" id="err-acknowledgedPrivacy"></p>
+            </div>
+
+            <div>
+              <div class="reg-check-row">
+                <input type="checkbox" id="reg-org-notes" name="acknowledgedOrgNotes" required aria-describedby="err-acknowledgedOrgNotes">
+                <label for="reg-org-notes">Ich habe die <a href="teilnahmebedingungen.html#teilnahmehinweise" target="_blank" rel="noopener">organisatorischen Teilnahmehinweise</a> zur Kenntnis genommen. <span class="reg-req" aria-hidden="true">*</span></label>
+              </div>
+              <p class="reg-field-error" id="err-acknowledgedOrgNotes"></p>
+            </div>
+          </div>
+
+          <div class="reg-legal-optional-box">
+            <p class="reg-legal-optional-title">Freiwillige Einwilligungen (optional)</p>
+            <div class="reg-check-row is-optional">
+              <input type="checkbox" id="reg-consent-media" name="consentMedia">
+              <label for="reg-consent-media"><strong>Foto- und Videoeinwilligung:</strong> Ich willige ein, dass während des Coexistence Walk 2027 erstellte Fotos und Videos meiner Person für die nicht-kommerzielle Berichterstattung und Öffentlichkeitsarbeit des Projekts (Website, Presse, Archiv) verwendet werden dürfen (<a href="teilnahmebedingungen.html" target="_blank" rel="noopener">Details</a>). Jederzeit widerrufbar.</label>
+            </div>
+
+            <div class="reg-check-row is-optional">
+              <input type="checkbox" id="reg-consent-newsletter" name="consentNewsletter">
+              <label for="reg-consent-newsletter"><strong>Newsletter-Einwilligung:</strong> Ich möchte per E-Mail über Neuigkeiten, Programmhinweise und künftige Veranstaltungen des Coexistence Walk informiert werden (<a href="datenschutz.html#anmeldung-2027" target="_blank" rel="noopener">Datenschutzhinweise</a>). Jederzeit widerrufbar.</label>
+            </div>
+          </div>
+
+          <div id="reg-turnstile-wrap" class="turnstile-wrap">
+            <span class="reg-label">Spam-Schutz (Cloudflare Turnstile) <span class="reg-req" aria-hidden="true">*</span></span>
+            <p class="reg-hint">Schutz vor automatisierten Anmeldungen ohne Werbe-Tracking (<a href="datenschutz.html#anmeldung-2027" target="_blank" rel="noopener">Datenschutzhinweis</a>).</p>
+            <div id="turnstile-container" class="turnstile-box"></div>
+            <p id="turnstile-status-note" class="mini"></p>
+            <p class="reg-field-error" id="err-turnstileToken"></p>
+          </div>
+
+          <div class="reg-submit-bar">
+            <button type="submit" class="btn" id="reg-submit-btn">Verbindlich anmelden <span aria-hidden="true">↗</span></button>
+            <span class="mini">Bestätigung und persönlicher Änderungslink folgen direkt per E-Mail.</span>
+          </div>
+        </div>
       </form>
+
+      <div id="reg-danger-zone" class="reg-danger-zone" hidden>
+        <h3>Stornierung und DSGVO-Datenlöschung</h3>
+        <p class="mini">Wenn du nicht teilnehmen kannst, storniere bitte deine Anmeldung, damit Wartelistenplätze nachrücken können. Alternativ kannst du sämtliche gespeicherten personenbezogenen Daten sofort und vollständig löschen.</p>
+        <div class="actions">
+          <button type="button" class="btn danger-outline" id="btn-cancel-registration">Teilnahme stornieren</button>
+          <button type="button" class="btn danger" id="btn-delete-gdpr">Alle Daten gemäß DSGVO löschen</button>
+        </div>
+      </div>
+
+      <details class="reg-recover-box" id="reg-recover-details">
+        <summary>Bereits angemeldet? Persönlichen Änderungs-, Stornierungs- oder Verifizierungslink erneut anfordern</summary>
+        <div class="reg-recover-inner">
+          <p class="mini">Gib die E-Mail-Adresse ein, mit der du dich angemeldet hast. Aus Sicherheitsgründen senden wir dir einen neuen persönlichen Link.</p>
+          <form id="recover-form" novalidate>
+            <div class="reg-grid">
+              <div class="reg-field">
+                <label class="reg-label" for="recover-email">E-Mail-Adresse</label>
+                <input class="reg-input" type="email" id="recover-email" maxlength="254" required autocomplete="email">
+              </div>
+              <div class="reg-field" style="justify-content:flex-end">
+                <button type="submit" class="btn outline" id="recover-submit-btn">Link anfordern</button>
+              </div>
+            </div>
+            <div id="recover-turnstile-container" class="turnstile-box" style="margin-top:.75rem"></div>
+            <p id="recover-feedback" class="mini" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </details>
     </div>
-  </details>
+
+    <aside class="reg-sidebar" aria-label="Anmeldeübersicht">
+      <div class="reg-summary-card">
+        <p class="eyebrow">Übersicht</p>
+        <h2>Deine Auswahl</h2>
+        <dl class="reg-summary-dl">
+          <div><dt>Teilnahmeumfang</dt><dd id="sum-scope">Noch nicht gewählt</dd></div>
+          <div><dt>Programm 2027</dt><dd id="sum-program">Noch keine Programmpunkte gewählt</dd></div>
+          <div><dt>Hund</dt><dd id="sum-dog">Noch nicht angegeben</dd></div>
+          <div><dt>Verfügbarkeit</dt><dd id="sum-availability">Wird geladen…</dd></div>
+        </dl>
+        <p class="mini" style="margin:0">Kostenfreie Programmteilnahme · Übernachtung erfolgt eigenständig · Bestätigung per E-Mail.</p>
+        <ul class="reg-step-nav" aria-label="Abschnitte im Formular">
+          <li><a href="#sec-person"><span>01</span> Persönliche Angaben</a></li>
+          <li><a href="#sec-program"><span>02</span> Programm 2027</a></li>
+          <li><a href="#sec-travel"><span>03</span> Organisation &amp; Anreise</a></li>
+          <li><a href="#sec-legal"><span>04</span> Rechtliches &amp; Absenden</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
 </div>
 ''')
 

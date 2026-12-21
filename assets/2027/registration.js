@@ -153,9 +153,61 @@
       const err = document.getElementById('err-dogCount');
       if (err) err.textContent = '';
     }
+    updateLiveSummary();
   }
 
   dogRadios.forEach((r) => r.addEventListener('change', syncDogVisibility));
+  dogCountInput?.addEventListener('input', updateLiveSummary);
+
+  // Aufklappbare Programmpunkt-Panels pro Tag
+  document.querySelectorAll('[data-day-expand]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const panelId = btn.getAttribute('aria-controls');
+      const panel = panelId ? document.getElementById(panelId) : null;
+      if (!panel) return;
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      panel.hidden = expanded;
+      btn.textContent = expanded ? 'Details' : 'Weniger';
+    });
+  });
+
+  function updateLiveSummary() {
+    const sumScope = document.getElementById('sum-scope');
+    const sumProgram = document.getElementById('sum-program');
+    const sumDog = document.getElementById('sum-dog');
+
+    if (sumScope) {
+      const sc = scopeRadios.find((r) => r.checked)?.value;
+      sumScope.textContent =
+        sc === 'full'
+          ? 'Gesamte Veranstaltung (11.–18. Juni 2027)'
+          : sc === 'single_days'
+            ? 'Einzelne Tage & Programmpunkte'
+            : 'Noch nicht gewählt';
+    }
+
+    if (sumProgram) {
+      const daysSel = dayCheckboxes.filter((d) => d.checked || d.indeterminate).length;
+      const itemsSel = itemCheckboxes.filter((cb) => cb.checked).length;
+      sumProgram.textContent =
+        itemsSel > 0
+          ? `${daysSel} von ${dayCheckboxes.length} Tagen · ${itemsSel} Programmpunkt${itemsSel === 1 ? '' : 'e'}`
+          : 'Noch keine Programmpunkte gewählt';
+    }
+
+    if (sumDog) {
+      const dogVal = dogRadios.find((r) => r.checked)?.value;
+      if (dogVal === 'yes') {
+        const cnt = Number(dogCountInput?.value);
+        sumDog.textContent = Number.isInteger(cnt) && cnt > 0 ? `Ja (${cnt} ${cnt === 1 ? 'Hund' : 'Hunde'})` : 'Ja (Anzahl angeben)';
+      } else if (dogVal === 'no') {
+        sumDog.textContent = 'Nein';
+      } else {
+        sumDog.textContent = 'Noch nicht angegeben';
+      }
+    }
+  }
 
   // Programmauswahl-Logik (Gesamte Veranstaltung vs. Einzelne Tage & Programmpunkte)
   function syncDayCardStates() {
@@ -184,12 +236,17 @@
       const card = dayCb.closest('.reg-day-card');
       if (card) {
         card.classList.toggle('is-selected', checkedItems.length > 0);
+        const countEl = card.querySelector('[data-day-count]');
+        if (countEl) {
+          countEl.textContent = `${checkedItems.length}/${dayItems.length} Pkt.`;
+        }
       }
     }
 
     if (selectionCounter) {
       selectionCounter.textContent = `Ausgewählt: ${selectedDayCount} von ${dayCheckboxes.length} Veranstaltungstagen · ${selectedItemCount} Programmpunkt${selectedItemCount === 1 ? '' : 'e'}`;
     }
+    updateLiveSummary();
   }
 
   scopeRadios.forEach((radio) => {
@@ -199,6 +256,8 @@
           cb.checked = true;
         });
         syncDayCardStates();
+      } else {
+        updateLiveSummary();
       }
     });
   });
@@ -257,6 +316,14 @@
         if (match) visibleInDay += 1;
       }
       card.hidden = visibleInDay === 0;
+      // Bei gezieltem Formatfilter passende Tage automatisch aufklappen
+      const expBtn = card.querySelector('[data-day-expand]');
+      const panel = expBtn ? document.getElementById(expBtn.getAttribute('aria-controls')) : null;
+      if (expBtn && panel && catId !== 'all' && visibleInDay > 0) {
+        expBtn.setAttribute('aria-expanded', 'true');
+        expBtn.textContent = 'Weniger';
+        panel.hidden = false;
+      }
     }
   }
 
@@ -302,6 +369,24 @@
       }
     }
 
+    const factAvail = document.getElementById('reg-fact-availability');
+    const factSub = document.getElementById('reg-fact-availability-sub');
+    const sumAvail = document.getElementById('sum-availability');
+    if (factAvail && factSub) {
+      if (availability.isEventFull) {
+        factAvail.textContent = 'Warteliste aktiv';
+        factSub.textContent = 'Automatisches Nachrücken';
+      } else {
+        factAvail.textContent = `${availability.totalRemaining} / ${availability.totalMax} Plätze`;
+        factSub.textContent = 'Aktuell verfügbar';
+      }
+    }
+    if (sumAvail) {
+      sumAvail.textContent = availability.isEventFull
+        ? 'Kapazität erreicht – automatische Warteliste'
+        : `${availability.totalRemaining} von ${availability.totalMax} Plätzen frei`;
+    }
+
     if (state.mode === 'create') {
       if (availability.isEventFull) {
         setBanner(
@@ -309,12 +394,8 @@
           'Aktuell automatische Warteliste aktiv',
           'Die reguläre Gesamtkapazität ist derzeit ausgeschöpft. Du kannst dich weiterhin anmelden und wirst nach E-Mail-Verifizierung automatisch auf die Warteliste gesetzt.'
         );
-      } else {
-        setBanner(
-          '',
-          'Anmeldung geöffnet · Ohne Benutzerkonto',
-          `Aktuell noch ${availability.totalRemaining} von ${availability.totalMax} Teilnahmeplätzen verfügbar. Nach dem Absenden erhältst du eine E-Mail zur Bestätigung sowie deinen persönlichen Änderungs- und Stornierungslink.`
-        );
+      } else if (liveBanner) {
+        liveBanner.hidden = true;
       }
     }
   }

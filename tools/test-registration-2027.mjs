@@ -203,7 +203,7 @@ console.log('1. Prüfe statisches HTML, Datensparsamkeit, Einwilligungen & Verli
   const regHtml = fs.readFileSync(path.join(ROOT, '_site', 'anmeldung-2027.html'), 'utf8');
   const regCleanHtml = fs.readFileSync(path.join(ROOT, '_site', 'anmeldung-2027', 'index.html'), 'utf8');
   assert(regHtml.includes('id="cw2027-form"'), 'Formular fehlt in anmeldung-2027.html');
-  assert(regCleanHtml.includes('href="/assets/2027/site.css"'), 'Root-relative Assets fehlen in /anmeldung-2027/index.html');
+  assert(regCleanHtml.includes('href="/assets/2027/site.css'), 'Root-relative Assets fehlen in /anmeldung-2027/index.html');
 
   // Keine vorausgewählten Checkboxen oder Radios!
   const checkedInputs = regHtml.match(/<input\b[^>]*\bchecked\b[^>]*>/gi);
