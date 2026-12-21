@@ -1,1 +1,28 @@
-{"items": []}
+{
+  "items": [
+    {
+      "year": 2027,
+      "status": "published",
+      "name": "Frank Sonnemann",
+      "field": "Leitung der Kunstausstellung „Projektionsfläche Wolf“",
+      "bio": "Seit 1979 arbeitet Frank Sonnemann im Theaterumfeld für die Kunst und ermöglicht kreatives Handeln hinter den Kulissen. 1960 in Halle an der Saale geboren, absolvierte er zunächst eine Ausbildung zum Maschinisten für Kraftwerksanlagen, bevor er am Schauspielhaus des Staatstheaters Dresden als Bühnentechniker und später als Vorarbeiter tätig war. Es folgten Stationen als Meister für Veranstaltungstechnik an der Semperoper sowie als Bühneninspektor und stellvertretender Technischer Direktor am Saarländischen Staatstheater Saarbrücken. Als Bauleiter und Technischer Leiter begleitete er den Neubau des „Mumuth“ an der Kunstuniversität Graz. Ab 2010 war er Technischer Direktor am Theater Bremen und befindet sich inzwischen im Ruhestand.",
+      "topic": "Kulturmanager · Projektionsfläche Wolf"
+    },
+    {
+      "year": 2027,
+      "status": "published",
+      "name": "Michael Eichhorn",
+      "field": "Wolfsexperte · Slowakei / Österreich",
+      "bio": "Langjährige Erfahrung in der Arbeit mit Wölfen in der Slowakei und Österreich. Beiträge zu Herdenschutz und Koexistenz.",
+      "topic": ""
+    },
+    {
+      "year": 2027,
+      "status": "published",
+      "name": "Joep van den Vlasakker",
+      "field": "Herdenschutzexperte",
+      "bio": "Internationaler Experte für Herdenschutz – praktische Ansätze zum Schutz von Nutztieren im Wolfsgebiet.",
+      "topic": ""
+    }
+  ]
+}

@@ -102,3 +102,11 @@ Der einzige öffentliche Partnerbereich befindet sich am Ende der Startseite unm
 ## V1.9.1 – Layoutkorrektur Kunstausstellung
 
 Die Ausschreibung und der Kontaktbereich sind mittig ausgerichtet und nutzen bis zu 1040 px Breite. Inhalt, Navigation, Plakat und andere Seiten bleiben unverändert.
+
+## V2.0 – Anmeldeformular & Teilnehmerverwaltung 2027
+
+- Öffentliches, responsives Anmeldeformular unter `/anmeldung-2027` (`anmeldung-2027.html`) im vorhandenen Designsystem, integriert in Hauptnavigation, Footer und Anmeldebuttons.
+- Dynamische Auswahl der gesamten Veranstaltung oder einzelner Veranstaltungstage und öffentlich buchbarer Programmpunkte direkt aus `data/program.json` (Wanderungen/Exkursionen, Fachvorträge, Diskussionsrunden, Kunstausstellung, interdisziplinärer Austausch).
+- Kontolose Anmeldung mit E-Mail-Verifizierung (Double-Opt-In), automatischer Bestätigungsmail, eindeutiger Anmeldenummer (`CW2027-0001`), automatischer Warteliste inkl. Nachrücken, personalisiertem Änderungs-/Stornierungs-/DSGVO-Löschlink, Cloudflare Turnstile Spam-Schutz und vorbereiteter HMAC-signierter n8n-Webhook-Anbindung.
+- Geschützter Administrationsbereich unter `/admin-teilnehmer-2027` (Suche, Filterung, Statusänderung, Check-in, interne Bemerkungen, Bestätigungs-/Erinnerungsmails, Kapazitätssteuerung, DSGVO-Löschung, CSV-Export). Das bestehende Decap CMS unter `/admin/` bleibt unverändert.
+- Vollständige Dokumentation der Umgebungsvariablen, Cloudflare-D1-Migration (`migrations/0001_registrations_2027.sql`) und Konfigurationsschritte: [docs/ANMELDUNG-2027.md](docs/ANMELDUNG-2027.md). Kein Live-Deployment ohne technische Abnahme und ausdrückliche Freigabe.

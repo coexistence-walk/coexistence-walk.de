@@ -11,7 +11,12 @@
   "state": "Nordrhein-Westfalen",
   "postalCode": "53937",
   "programStatus": "published",
-  "registrationStatus": "pending",
+  "registrationStatus": "open",
+  "legalVersions": {
+    "terms": "2027.1",
+    "privacy": "2027.1",
+    "orgNotes": "2027.1"
+  },
   "contact": "info@coexistence-walk.de",
   "accommodation": {
     "name": "Auszeit Eifel Gästehaus",

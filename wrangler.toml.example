@@ -1,0 +1,11 @@
+# Vorlage für Cloudflare Pages & D1 Datenbankanbindung (kopieren nach wrangler.toml nach Anlage der D1-DB)
+name = "coexistence-walk-de"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "_site"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "coexistence_walk_2027"
+database_id = "<BITTE_D1_DATABASE_ID_EINTRAGEN>"
+migrations_dir = "migrations"
+

@@ -1,4 +1,7 @@
 User-agent: *
 Disallow: /admin/
+Disallow: /admin-teilnehmer-2027
+Disallow: /admin-teilnehmer-2027/
+Disallow: /admin-teilnehmer-2027.html
 Disallow: /index_2026_backup.html
 Sitemap: https://www.coexistence-walk.de/sitemap.xml

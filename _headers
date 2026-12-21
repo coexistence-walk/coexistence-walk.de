@@ -3,8 +3,16 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   X-Frame-Options: SAMEORIGIN
+/anmeldung-2027*
+  Referrer-Policy: no-referrer
+  Cache-Control: no-cache
 /admin/*
   X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+/admin-teilnehmer-2027*
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
   Cache-Control: no-store
 /assets/2027/*
   Cache-Control: public, max-age=86400

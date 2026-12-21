@@ -1,4 +1,26 @@
 {
+  "categories": [
+    {
+      "id": "wanderung",
+      "label": "Wanderungen & Exkursionen"
+    },
+    {
+      "id": "fachvortrag",
+      "label": "Fachvorträge"
+    },
+    {
+      "id": "diskussion",
+      "label": "Diskussionsrunden"
+    },
+    {
+      "id": "kunstausstellung",
+      "label": "Kunstausstellung"
+    },
+    {
+      "id": "austausch",
+      "label": "Interdisziplinärer Austausch"
+    }
+  ],
   "items": [
     {
       "year": 2027,
@@ -12,6 +34,32 @@
         "Projektvorstellung",
         "Moderierter fachlicher Austausch",
         "Eröffnungsdialoge"
+      ],
+      "programItems": [
+        {
+          "id": "2027-06-11-anreise",
+          "title": "Anreise der Projektbeteiligten",
+          "category": "intern",
+          "publicBookable": false
+        },
+        {
+          "id": "2027-06-11-projektvorstellung",
+          "title": "Projektvorstellung",
+          "category": "fachvortrag",
+          "publicBookable": true
+        },
+        {
+          "id": "2027-06-11-fachaustausch",
+          "title": "Moderierter fachlicher Austausch",
+          "category": "austausch",
+          "publicBookable": true
+        },
+        {
+          "id": "2027-06-11-eroeffnungsdialoge",
+          "title": "Eröffnungsdialoge",
+          "category": "diskussion",
+          "publicBookable": true
+        }
       ],
       "location": "Basecamp – Großes Kaminzimmer"
     },
@@ -29,14 +77,46 @@
         "Moderierter interdisziplinärer Fachaustausch",
         "Diskussion mit Publikumsbeteiligung"
       ],
+      "programItems": [
+        {
+          "id": "2027-06-12-vernissage",
+          "title": "Vernissage zur Kunstausstellung",
+          "category": "kunstausstellung",
+          "publicBookable": true
+        },
+        {
+          "id": "2027-06-12-eroeffnung-kunst",
+          "title": "Eröffnung der Kunstausstellung durch Kurator und Künstler*innen",
+          "category": "kunstausstellung",
+          "publicBookable": true
+        },
+        {
+          "id": "2027-06-12-impulsvortraege",
+          "title": "Impulsvorträge der beteiligten Vereine und Verbände",
+          "category": "fachvortrag",
+          "publicBookable": true
+        },
+        {
+          "id": "2027-06-12-fachaustausch",
+          "title": "Moderierter interdisziplinärer Fachaustausch",
+          "category": "austausch",
+          "publicBookable": true
+        },
+        {
+          "id": "2027-06-12-publikumsdiskussion",
+          "title": "Diskussion mit Publikumsbeteiligung",
+          "category": "diskussion",
+          "publicBookable": true
+        }
+      ],
       "focus": "„Mehr als 30 Jahre Artenschutz – Zwischen Erfolgen und Frustrationen.“",
       "organizations": [
-        "AWB",
-        "GzSdW",
-        "NI",
-        "Freundeskreis",
-        "Taskforce Artenschutz",
-        "NABU BB"
+        "Allianz Wolf Brandenburg",
+        "Gesellschaft zum Schutz der Wölfe e.V.",
+        "Naturschutzinitiative e.V.",
+        "Freundeskreis freilebender Wölfe e.V.",
+        "Taskforce: Artenschutz",
+        "Naturschutzbund Deutschland Landesverband Brandenburg"
       ],
       "location": "Basecamp – Großes Kaminzimmer"
     },
@@ -53,6 +133,38 @@
         "Filmpremiere",
         "Podiumsdiskussion",
         "Begleitende Kunstausstellung im Foyer"
+      ],
+      "programItems": [
+        {
+          "id": "2027-06-13-fachvortrag",
+          "title": "Fachvortrag",
+          "category": "fachvortrag",
+          "publicBookable": true
+        },
+        {
+          "id": "2027-06-13-lesung",
+          "title": "Lesung",
+          "category": "fachvortrag",
+          "publicBookable": true
+        },
+        {
+          "id": "2027-06-13-filmpremiere",
+          "title": "Filmpremiere",
+          "category": "fachvortrag",
+          "publicBookable": true
+        },
+        {
+          "id": "2027-06-13-podiumsdiskussion",
+          "title": "Podiumsdiskussion",
+          "category": "diskussion",
+          "publicBookable": true
+        },
+        {
+          "id": "2027-06-13-kunst-foyer",
+          "title": "Begleitende Kunstausstellung im Foyer",
+          "category": "kunstausstellung",
+          "publicBookable": true
+        }
       ],
       "contributors": [
         "Dr. Thorsten Gieser",
@@ -76,6 +188,38 @@
         "Monitoring der Kreisjägerschaft Euskirchen",
         "Zukünftiger Umgang mit dem polarisierenden Thema Wolf"
       ],
+      "programItems": [
+        {
+          "id": "2027-06-14-exkursion",
+          "title": "Geführte Exkursion",
+          "category": "wanderung",
+          "publicBookable": true
+        },
+        {
+          "id": "2027-06-14-dialog-jaegerschaft-politik",
+          "title": "Dialogformate mit der Jägerschaft und regionalen Politik",
+          "category": "diskussion",
+          "publicBookable": true
+        },
+        {
+          "id": "2027-06-14-fachvortraege-gespraeche",
+          "title": "Fachvorträge und Gesprächsformate",
+          "category": "fachvortrag",
+          "publicBookable": true
+        },
+        {
+          "id": "2027-06-14-monitoring-euskirchen",
+          "title": "Monitoring der Kreisjägerschaft Euskirchen",
+          "category": "fachvortrag",
+          "publicBookable": true
+        },
+        {
+          "id": "2027-06-14-zukunft-wolf",
+          "title": "Zukünftiger Umgang mit dem polarisierenden Thema Wolf",
+          "category": "diskussion",
+          "publicBookable": true
+        }
+      ],
       "location": "Basecamp und Exkursionsgebiet"
     },
     {
@@ -89,6 +233,26 @@
         "Expertenvorträge",
         "Fachlicher Austausch",
         "Filmvorführung"
+      ],
+      "programItems": [
+        {
+          "id": "2027-06-15-expertenvortraege",
+          "title": "Expertenvorträge",
+          "category": "fachvortrag",
+          "publicBookable": true
+        },
+        {
+          "id": "2027-06-15-fachaustausch-herdenschutz",
+          "title": "Fachlicher Austausch",
+          "category": "austausch",
+          "publicBookable": true
+        },
+        {
+          "id": "2027-06-15-filmvorfuehrung",
+          "title": "Filmvorführung",
+          "category": "fachvortrag",
+          "publicBookable": true
+        }
       ],
       "contributors": [
         "Hanno Pilartz",
@@ -109,6 +273,20 @@
         "Geführte Exkursion",
         "Gemeinsames Lagerfeuer"
       ],
+      "programItems": [
+        {
+          "id": "2027-06-16-exkursion",
+          "title": "Geführte Exkursion",
+          "category": "wanderung",
+          "publicBookable": true
+        },
+        {
+          "id": "2027-06-16-lagerfeuer",
+          "title": "Gemeinsames Lagerfeuer",
+          "category": "austausch",
+          "publicBookable": true
+        }
+      ],
       "location": "Basecamp und Exkursionsgebiet"
     },
     {
@@ -122,6 +300,26 @@
         "Vergleichende Verhaltensbetrachtungen von Wolf und Hund",
         "Themenschwerpunkt Wolfshybriden",
         "Fortbildungsmöglichkeit für Hundetrainer und weitere Interessierte"
+      ],
+      "programItems": [
+        {
+          "id": "2027-06-17-verhalten-wolf-hund",
+          "title": "Vergleichende Verhaltensbetrachtungen von Wolf und Hund",
+          "category": "fachvortrag",
+          "publicBookable": true
+        },
+        {
+          "id": "2027-06-17-wolfshybriden",
+          "title": "Themenschwerpunkt Wolfshybriden",
+          "category": "fachvortrag",
+          "publicBookable": true
+        },
+        {
+          "id": "2027-06-17-fortbildung-austausch",
+          "title": "Fortbildungsmöglichkeit für Hundetrainer und weitere Interessierte",
+          "category": "austausch",
+          "publicBookable": true
+        }
       ],
       "speaker": "Michael Eichhorn",
       "location": "Basecamp – Großes Kaminzimmer"
@@ -137,6 +335,26 @@
         "Gemeinsames Frühstück",
         "Verabschiedung",
         "Abreise"
+      ],
+      "programItems": [
+        {
+          "id": "2027-06-18-fruehstueck",
+          "title": "Gemeinsames Frühstück",
+          "category": "austausch",
+          "publicBookable": true
+        },
+        {
+          "id": "2027-06-18-verabschiedung",
+          "title": "Verabschiedung",
+          "category": "austausch",
+          "publicBookable": true
+        },
+        {
+          "id": "2027-06-18-abreise",
+          "title": "Abreise",
+          "category": "organisation",
+          "publicBookable": false
+        }
       ]
     }
   ]
