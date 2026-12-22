@@ -6,6 +6,9 @@
 /anmeldung-2027*
   Referrer-Policy: no-referrer
   Cache-Control: no-cache
+/newsletter*
+  Referrer-Policy: no-referrer
+  Cache-Control: no-cache
 /admin/*
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store

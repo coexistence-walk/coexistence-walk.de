@@ -50,7 +50,7 @@ def cookie_banner():
 
 def footer():
     nav=[('projekt.html','Über die Initiative'),('unterkunft-2027.html','Unterkunft & Anreise'),('programm-2027.html','Programm'),('kunstausstellung-2027.html','Kunstausstellung'),('teilnahme-2027.html','Mitmachen'),('/anmeldung-2027','Anmeldung 2027'),('blog.html','Blog'),('wissen-2027.html','Wissenswelt Wolf'),('eifel-2027.html','Die Eifel entdecken'),('faq-2027.html','Häufige Fragen'),('coexistence-walk-2026.html','Rückblick 2026')]
-    support=[('spenden.html','Spenden'),('/anmeldung-2027','Anmeldung'),('index.html#partner-new','Unterstützer & Partner'),('kontakt.html','Kontakt'),('mailto:'+E['contact'],E['contact']),('index.html','www.coexistence-walk.de')]
+    support=[('spenden.html','Spenden'),('/anmeldung-2027','Anmeldung'),('/newsletter','Newsletter'),('index.html#partner-new','Unterstützer & Partner'),('kontakt.html','Kontakt'),('mailto:'+E['contact'],E['contact']),('index.html','www.coexistence-walk.de')]
     def links(entries):return ''.join(f'<li><a href="{h(path)}">{h(label)}</a></li>' for path,label in entries)
     d=E['donations']
     donation=f'{h(d["recipient"])}'
@@ -566,15 +566,10 @@ anmeldung_body=ph('Anmeldung 2027',E['edition'],f'Gemeinsam unterwegs in {E["cit
           </div>
 
           <div class="reg-legal-optional-box">
-            <p class="reg-legal-optional-title">Freiwillige Einwilligungen (optional)</p>
+            <p class="reg-legal-optional-title">Freiwillige Einwilligung (optional)</p>
             <div class="reg-check-row is-optional">
               <input type="checkbox" id="reg-consent-media" name="consentMedia">
               <label for="reg-consent-media"><strong>Foto- und Videoeinwilligung:</strong> Ich willige ein, dass während des Coexistence Walk 2027 erstellte Fotos und Videos meiner Person für die nicht-kommerzielle Berichterstattung und Öffentlichkeitsarbeit des Projekts (Website, Presse, Archiv) verwendet werden dürfen (<a href="teilnahmebedingungen.html" target="_blank" rel="noopener">Details</a>). Jederzeit widerrufbar.</label>
-            </div>
-
-            <div class="reg-check-row is-optional">
-              <input type="checkbox" id="reg-consent-newsletter" name="consentNewsletter">
-              <label for="reg-consent-newsletter"><strong>Newsletter-Einwilligung:</strong> Ich möchte per E-Mail über Neuigkeiten, Programmhinweise und künftige Veranstaltungen des Coexistence Walk informiert werden (<a href="datenschutz.html#anmeldung-2027" target="_blank" rel="noopener">Datenschutzhinweise</a>). Jederzeit widerrufbar.</label>
             </div>
           </div>
 
@@ -641,6 +636,13 @@ anmeldung_body=ph('Anmeldung 2027',E['edition'],f'Gemeinsam unterwegs in {E["cit
           <li><a href="#sec-legal"><span>04</span> Rechtliches &amp; Absenden</a></li>
         </ul>
       </div>
+
+      <div class="reg-summary-card" style="border-left-color:var(--fern)">
+        <p class="eyebrow">Auf dem Laufenden bleiben</p>
+        <h2 style="font-size:1.5rem">Separater Newsletter</h2>
+        <p class="mini" style="margin-bottom:1rem">Möchtest du unabhängig von der Veranstaltungsanmeldung Neuigkeiten per E-Mail erhalten? Dafür gibt es ein eigenes Formular.</p>
+        <a class="btn outline" href="/newsletter" style="width:100%">Zum Newsletter-Formular <span aria-hidden="true">↗</span></a>
+      </div>
     </aside>
   </div>
 </div>
@@ -656,6 +658,92 @@ page(
     extra_head='<meta name="referrer" content="no-referrer">',
     extra_scripts=[MEDIA+'registration.js'],
     clean_dir='anmeldung-2027'
+)
+
+# ==============================================================================
+# Eigenständiges Newsletter-Formular (/newsletter) – vollständig getrennt von /anmeldung-2027
+# ==============================================================================
+newsletter_body=ph('Newsletter','Auf dem Laufenden bleiben','Neuigkeiten, Programmhinweise und künftige Termine des COEXISTENCE WALK – unabhängig von der Veranstaltungsanmeldung.')+sec('''
+<div class="reg-layout" id="cw2027-newsletter-app">
+  <div class="reg-main">
+    <div id="nl-banner" class="reg-banner" role="status" aria-live="polite" hidden></div>
+
+    <form id="nl-form" novalidate>
+      <div class="reg-section" style="border-bottom:0;margin-bottom:0;padding-bottom:0">
+        <div class="reg-section-head">
+          <p class="eyebrow">Double-Opt-In</p>
+          <h2>Für den Newsletter anmelden</h2>
+          <p class="reg-section-intro">Du erhältst zunächst eine Bestätigungs-E-Mail. Erst nach dem Klick auf den Bestätigungslink wirst du in den Verteiler aufgenommen. Eine Abmeldung und vollständige Datenlöschung ist jederzeit mit einem Klick möglich.</p>
+        </div>
+
+        <div class="reg-grid" style="margin-bottom:1.5rem">
+          <div class="reg-field">
+            <label class="reg-label" for="nl-email">E-Mail-Adresse <span class="reg-req" aria-hidden="true">*</span></label>
+            <input class="reg-input" type="email" id="nl-email" name="email" required maxlength="254" autocomplete="email" inputmode="email" aria-describedby="err-nl-email">
+            <p class="reg-field-error" id="err-nl-email"></p>
+          </div>
+          <div class="reg-field">
+            <label class="reg-label" for="nl-first-name">Vorname <span class="reg-opt">(optional, für persönliche Anrede)</span></label>
+            <input class="reg-input" type="text" id="nl-first-name" name="firstName" maxlength="80" autocomplete="given-name" aria-describedby="err-nl-firstName">
+            <p class="reg-field-error" id="err-nl-firstName"></p>
+          </div>
+        </div>
+
+        <div class="reg-legal-list">
+          <div>
+            <div class="reg-check-row">
+              <input type="checkbox" id="nl-consent" name="consentNewsletter" required aria-describedby="err-nl-consentNewsletter">
+              <label for="nl-consent"><strong>Freiwillige Newsletter-Einwilligung:</strong> Ich möchte per E-Mail über Neuigkeiten, Programmhinweise und künftige Veranstaltungen des Coexistence Walk informiert werden. Diese Einwilligung kann ich jederzeit widerrufen. <span class="reg-req" aria-hidden="true">*</span></label>
+            </div>
+            <p class="reg-field-error" id="err-nl-consentNewsletter"></p>
+          </div>
+
+          <div>
+            <div class="reg-check-row">
+              <input type="checkbox" id="nl-privacy" name="acknowledgedPrivacy" required aria-describedby="err-nl-acknowledgedPrivacy">
+              <label for="nl-privacy">Ich habe die <a href="datenschutz.html#anmeldung-2027" target="_blank" rel="noopener">Datenschutzhinweise</a> zur Kenntnis genommen. <span class="reg-req" aria-hidden="true">*</span></label>
+            </div>
+            <p class="reg-field-error" id="err-nl-acknowledgedPrivacy"></p>
+          </div>
+        </div>
+
+        <div class="turnstile-wrap">
+          <span class="reg-label">Spam-Schutz (Cloudflare Turnstile) <span class="reg-req" aria-hidden="true">*</span></span>
+          <p class="reg-hint">Schutz vor automatisierten Anmeldungen ohne Werbe-Tracking (<a href="datenschutz.html#anmeldung-2027" target="_blank" rel="noopener">Datenschutzhinweis</a>).</p>
+          <div id="nl-turnstile-container" class="turnstile-box"></div>
+          <p id="nl-turnstile-note" class="mini"></p>
+          <p class="reg-field-error" id="err-nl-turnstileToken"></p>
+        </div>
+
+        <div class="reg-submit-bar">
+          <button type="submit" class="btn" id="nl-submit-btn">Newsletter abonnieren <span aria-hidden="true">↗</span></button>
+          <span class="mini">Kein Spam · Jederzeit per Link abmeldbar.</span>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <aside class="reg-sidebar" aria-label="Hinweis zur Veranstaltungsanmeldung">
+    <div class="reg-summary-card">
+      <p class="eyebrow">Veranstaltungsteilnahme</p>
+      <h2>Anmeldung 2027</h2>
+      <p class="mini" style="margin-bottom:1rem">Die Newsletter-Anmeldung ist <strong>keine</strong> Anmeldung zur Veranstaltung. Für die Teilnahme an den Wolfstagen (11.–18. Juni 2027) nutze bitte das eigene Anmeldeformular.</p>
+      <a class="btn" href="/anmeldung-2027" style="width:100%">Zur Anmeldung 2027 <span aria-hidden="true">↗</span></a>
+    </div>
+  </aside>
+</div>
+''')
+
+page(
+    'newsletter.html',
+    'Newsletter',
+    'Separates Newsletter-Formular des COEXISTENCE WALK mit Double-Opt-In.',
+    newsletter_body,
+    canonical_path='newsletter',
+    include_sitemap=True,
+    extra_head='<meta name="referrer" content="no-referrer">',
+    extra_scripts=[MEDIA+'newsletter.js'],
+    clean_dir='newsletter'
 )
 
 # ==============================================================================
@@ -685,7 +773,14 @@ admin_body=ph('Teilnehmerverwaltung 2027','Geschützter Administrationsbereich',
     </form>
   </section>
 
-  <section id="admin-dashboard-section" hidden aria-label="Teilnehmerübersicht">
+  <section id="admin-dashboard-section" hidden aria-label="Verwaltungsbereich">
+    <div class="reg-filter-bar" role="toolbar" aria-label="Bereich wählen" style="margin-top:0">
+      <button type="button" class="reg-filter-pill" id="tab-btn-registrations" aria-pressed="true">Anmeldung 2027</button>
+      <button type="button" class="reg-filter-pill" id="tab-btn-newsletter" aria-pressed="false">Newsletter-Verteiler</button>
+      <button type="button" class="btn danger-outline" id="btn-admin-logout" style="margin-left:auto;min-height:36px;padding:.35rem .85rem;font-size:.78rem">Abmelden</button>
+    </div>
+
+    <div id="admin-pane-registrations">
     <div id="admin-kpi-grid" class="admin-kpi-grid"></div>
 
     <div class="admin-toolbar">
@@ -763,7 +858,6 @@ admin_body=ph('Teilnehmerverwaltung 2027','Geschützter Administrationsbereich',
           <button type="button" class="btn outline" id="btn-bulk-reminders">Erinnerungsmails senden</button>
           <button type="button" class="btn outline" id="btn-cleanup-expired">Unverifizierte bereinigen</button>
           <button type="button" class="btn" id="btn-export-csv">CSV-Export</button>
-          <button type="button" class="btn danger-outline" id="btn-admin-logout">Abmelden</button>
         </div>
       </div>
     </div>
@@ -784,6 +878,48 @@ admin_body=ph('Teilnehmerverwaltung 2027','Geschützter Administrationsbereich',
         </thead>
         <tbody id="admin-table-body"></tbody>
       </table>
+    </div>
+    </div>
+
+    <div id="admin-pane-newsletter" hidden>
+      <div class="admin-toolbar">
+        <div class="admin-filters">
+          <div class="reg-field">
+            <label class="reg-label" for="flt-nl-q">Suche</label>
+            <input class="reg-input" type="search" id="flt-nl-q" placeholder="E-Mail oder Vorname">
+          </div>
+          <div class="reg-field">
+            <label class="reg-label" for="flt-nl-status">Status</label>
+            <select class="reg-select" id="flt-nl-status">
+              <option value="">Alle</option>
+              <option value="subscribed">Bestätigt (Double-Opt-In)</option>
+              <option value="pending">Ausstehend</option>
+            </select>
+          </div>
+        </div>
+        <div class="admin-actions-bar">
+          <span id="admin-nl-summary" class="mini" aria-live="polite">Newsletter-Verteiler</span>
+          <div style="display:flex;flex-wrap:wrap;gap:.5rem">
+            <button type="button" class="btn outline" id="btn-nl-refresh">Aktualisieren</button>
+            <button type="button" class="btn" id="btn-nl-export">Newsletter CSV-Export</button>
+          </div>
+        </div>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>E-Mail-Adresse</th>
+              <th>Vorname</th>
+              <th>Status</th>
+              <th>Angemeldet am</th>
+              <th>Verifiziert am</th>
+              <th>Aktionen</th>
+            </tr>
+          </thead>
+          <tbody id="admin-nl-table-body"></tbody>
+        </table>
+      </div>
     </div>
   </section>
 

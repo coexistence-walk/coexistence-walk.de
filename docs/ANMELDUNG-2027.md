@@ -43,13 +43,15 @@ Die Implementierung nutzt vollständig die bestehende Architektur ohne zusätzli
      - Variable name: `DB`
      - D1 database: `coexistence_walk_2027`
    - Optional für lokale Wrangler-Nutzung: `wrangler.toml.example` nach `wrangler.toml` kopieren und die ausgegebene `database_id` eintragen.
-3. **Datenbankmigration ausführen**:
+3. **Datenbankmigrationen ausführen**:
    ```bash
    # Produktion (Remote D1):
    npx wrangler d1 execute coexistence_walk_2027 --remote --file=migrations/0001_registrations_2027.sql
+   npx wrangler d1 execute coexistence_walk_2027 --remote --file=migrations/0002_newsletter.sql
 
    # Lokal (Wrangler D1 lokal):
    npx wrangler d1 execute coexistence_walk_2027 --local --file=migrations/0001_registrations_2027.sql
+   npx wrangler d1 execute coexistence_walk_2027 --local --file=migrations/0002_newsletter.sql
    ```
 
 ---

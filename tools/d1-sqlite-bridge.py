@@ -4,14 +4,19 @@ import sys, json, sqlite3
 from pathlib import Path
 
 db_path = sys.argv[1]
-migration_path = sys.argv[2] if len(sys.argv) > 2 else None
+migrations_arg = sys.argv[2] if len(sys.argv) > 2 else None
 
 conn = sqlite3.connect(db_path, isolation_level=None)
 conn.row_factory = sqlite3.Row
 conn.execute("PRAGMA foreign_keys = ON;")
 
-if migration_path and Path(migration_path).is_file():
-    conn.executescript(Path(migration_path).read_text(encoding="utf-8"))
+if migrations_arg:
+    mp = Path(migrations_arg)
+    if mp.is_dir():
+        for sql_file in sorted(mp.glob("*.sql")):
+            conn.executescript(sql_file.read_text(encoding="utf-8"))
+    elif mp.is_file():
+        conn.executescript(mp.read_text(encoding="utf-8"))
 
 for line in sys.stdin:
     line = line.strip()

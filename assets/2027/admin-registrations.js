@@ -548,6 +548,103 @@
     showAdminBanner('success', 'Abgemeldet', 'Die Administrationssitzung wurde beendet.');
   });
 
+  // Separater Newsletter-Verteiler im Admin-Bereich
+  const nlTbody = document.getElementById('admin-nl-table-body');
+  const nlSummary = document.getElementById('admin-nl-summary');
+
+  async function loadNewsletterSubscribers() {
+    if (!nlTbody) return;
+    const params = new URLSearchParams();
+    const q = document.getElementById('flt-nl-q')?.value?.trim() || '';
+    const st = document.getElementById('flt-nl-status')?.value?.trim() || '';
+    if (q) params.set('q', q);
+    if (st) params.set('status', st);
+    const qs = params.toString();
+    const res = await api('/api/admin/newsletter' + (qs ? `?${qs}` : ''), 'GET');
+    if (!res.ok) return;
+
+    const stats = res.data.stats || { total: 0, subscribed: 0, pending: 0 };
+    if (nlSummary) {
+      nlSummary.textContent = res.data.tableReady === false
+        ? 'Hinweis: Bitte Migration migrations/0002_newsletter.sql auf D1 ausführen.'
+        : `Gesamt: ${stats.total} · Bestätigt (Double-Opt-In): ${stats.subscribed} · Offen: ${stats.pending}`;
+    }
+
+    nlTbody.textContent = '';
+    const items = res.data.items || [];
+    if (items.length === 0) {
+      const tr = document.createElement('tr');
+      const td = document.createElement('td');
+      td.colSpan = 6;
+      td.textContent = 'Keine Newsletter-Einträge vorhanden.';
+      tr.append(td);
+      nlTbody.append(tr);
+      return;
+    }
+
+    const NL_STATUS = { subscribed: 'Bestätigt', pending: 'Ausstehend', unsubscribed: 'Abgemeldet' };
+    for (const sub of items) {
+      const tr = document.createElement('tr');
+      const tdEmail = document.createElement('td');
+      tdEmail.textContent = sub.email;
+      const tdName = document.createElement('td');
+      tdName.textContent = sub.firstName || '–';
+      const tdSt = document.createElement('td');
+      tdSt.append(makePill(sub.status === 'subscribed' ? 'verified' : 'pending', NL_STATUS[sub.status] || sub.status));
+      const tdCreated = document.createElement('td');
+      tdCreated.textContent = fmtDateTime(sub.createdAt);
+      const tdVerified = document.createElement('td');
+      tdVerified.textContent = fmtDateTime(sub.verifiedAt);
+      const tdAct = document.createElement('td');
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'btn danger-outline btn-sm';
+      delBtn.textContent = 'DSGVO löschen';
+      delBtn.addEventListener('click', async () => {
+        if (!window.confirm(`Newsletter-Eintrag ${sub.email} gemäß DSGVO löschen?`)) return;
+        const dr = await api(`/api/admin/newsletter?id=${encodeURIComponent(sub.id)}`, 'DELETE');
+        if (dr.ok) loadNewsletterSubscribers();
+      });
+      tdAct.append(delBtn);
+      tr.append(tdEmail, tdName, tdSt, tdCreated, tdVerified, tdAct);
+      nlTbody.append(tr);
+    }
+  }
+
+  document.getElementById('flt-nl-q')?.addEventListener('input', () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(loadNewsletterSubscribers, 250);
+  });
+  document.getElementById('flt-nl-status')?.addEventListener('change', loadNewsletterSubscribers);
+  document.getElementById('btn-nl-refresh')?.addEventListener('click', loadNewsletterSubscribers);
+  document.getElementById('btn-nl-export')?.addEventListener('click', () => {
+    const params = new URLSearchParams({ export: 'csv' });
+    const q = document.getElementById('flt-nl-q')?.value?.trim() || '';
+    const st = document.getElementById('flt-nl-status')?.value?.trim() || '';
+    if (q) params.set('q', q);
+    if (st) params.set('status', st);
+    window.location.href = `/api/admin/newsletter?${params.toString()}`;
+  });
+
+  // Tab-Umschaltung zwischen Anmeldung 2027 und Newsletter
+  const tabRegBtn = document.getElementById('tab-btn-registrations');
+  const tabNlBtn = document.getElementById('tab-btn-newsletter');
+  const paneReg = document.getElementById('admin-pane-registrations');
+  const paneNl = document.getElementById('admin-pane-newsletter');
+
+  function selectAdminTab(which) {
+    if (!paneReg || !paneNl || !tabRegBtn || !tabNlBtn) return;
+    const isNl = which === 'newsletter';
+    paneReg.hidden = isNl;
+    paneNl.hidden = !isNl;
+    tabRegBtn.setAttribute('aria-pressed', String(!isNl));
+    tabNlBtn.setAttribute('aria-pressed', String(isNl));
+    if (isNl) loadNewsletterSubscribers();
+  }
+
+  tabRegBtn?.addEventListener('click', () => selectAdminTab('registrations'));
+  tabNlBtn?.addEventListener('click', () => selectAdminTab('newsletter'));
+
   async function init() {
     try {
       const res = await api('/api/admin/session', 'GET');

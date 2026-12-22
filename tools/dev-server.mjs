@@ -20,6 +20,9 @@ import * as adminSessionFn from '../functions/api/admin/session.js';
 import * as adminListFn from '../functions/api/admin/registrations.js';
 import * as adminSingleFn from '../functions/api/admin/registration.js';
 import * as adminExportFn from '../functions/api/admin/export.js';
+import * as adminNewsletterFn from '../functions/api/admin/newsletter.js';
+import * as newsletterFn from '../functions/api/newsletter/index.js';
+import * as newsletterActionFn from '../functions/api/newsletter/action.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -60,7 +63,12 @@ const API_ROUTES = {
   'PATCH /api/admin/registration': adminSingleFn.onRequestPatch,
   'POST /api/admin/registration': adminSingleFn.onRequestPost,
   'DELETE /api/admin/registration': adminSingleFn.onRequestDelete,
-  'GET /api/admin/export': adminExportFn.onRequestGet
+  'GET /api/admin/export': adminExportFn.onRequestGet,
+  'GET /api/admin/newsletter': adminNewsletterFn.onRequestGet,
+  'DELETE /api/admin/newsletter': adminNewsletterFn.onRequestDelete,
+  'GET /api/newsletter': newsletterFn.onRequestGet,
+  'POST /api/newsletter': newsletterFn.onRequestPost,
+  'POST /api/newsletter/action': newsletterActionFn.onRequestPost
 };
 
 const MIME_TYPES = {

@@ -516,8 +516,8 @@
       carpoolInterest: document.getElementById('reg-carpool').checked,
       bringsDog,
       dogCount,
-      consentMedia: document.getElementById('reg-consent-media').checked,
-      consentNewsletter: document.getElementById('reg-consent-newsletter').checked
+      consentMedia: document.getElementById('reg-consent-media')?.checked === true,
+      consentNewsletter: document.getElementById('reg-consent-newsletter')?.checked === true
     };
 
     if (state.mode === 'create') {
@@ -798,8 +798,10 @@
       dogCountInput.value = String(reg.dogCount || 1);
     }
 
-    document.getElementById('reg-consent-media').checked = Boolean(reg.consentMedia);
-    document.getElementById('reg-consent-newsletter').checked = Boolean(reg.consentNewsletter);
+    const mediaEl = document.getElementById('reg-consent-media');
+    if (mediaEl) mediaEl.checked = Boolean(reg.consentMedia);
+    const newsEl = document.getElementById('reg-consent-newsletter');
+    if (newsEl) newsEl.checked = Boolean(reg.consentNewsletter);
 
     if (legalFieldset) legalFieldset.hidden = true;
     if (turnstileSection) turnstileSection.hidden = true;

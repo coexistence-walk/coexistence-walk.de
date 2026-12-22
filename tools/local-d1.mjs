@@ -7,9 +7,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
 export function createLocalD1Database(sqliteFilePath = ':memory:') {
-  const migrationFile = path.join(ROOT, 'migrations', '0001_registrations_2027.sql');
+  const migrationDir = path.join(ROOT, 'migrations');
   const bridgeFile = path.join(ROOT, 'tools', 'd1-sqlite-bridge.py');
-  const proc = spawn('python3', [bridgeFile, sqliteFilePath, migrationFile], {
+  const proc = spawn('python3', [bridgeFile, sqliteFilePath, migrationDir], {
     stdio: ['pipe', 'pipe', 'inherit']
   });
 
